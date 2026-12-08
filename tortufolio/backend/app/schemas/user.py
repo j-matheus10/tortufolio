@@ -88,6 +88,11 @@ class PasswordChange(BaseModel):
     new_password: str = Field(min_length=8, max_length=128)
 
 
+class ClaveTemporal(BaseModel):
+    """Respuesta de POST /usuarios/{id}/clave-temporal. Es la única vez que la clave se puede leer."""
+    password: str
+
+
 class Token(BaseModel):
     """Schema para la respuesta del login."""
     access_token: str

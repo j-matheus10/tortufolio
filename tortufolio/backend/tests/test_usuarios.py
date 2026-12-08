@@ -31,6 +31,7 @@ async def _fila(user_id) -> User:
     ("post", "/usuarios/{id}/desactivar"),
     ("post", "/usuarios/{id}/reactivar"),
     ("post", "/usuarios/{id}/desbloquear"),
+    ("post", "/usuarios/{id}/clave-temporal"),
 ])
 async def test_solo_ti_accede(client, escenario, metodo, ruta):
     url = ruta.replace("{id}", str(escenario.a.id))
@@ -254,3 +255,44 @@ async def test_desbloquear_cuenta_no_bloqueada_limpia_intentos_y_no_falla(client
     assert (await client.post(f"/usuarios/{escenario.a.id}/desbloquear", headers=escenario.ti.headers)).status_code == 200
     assert (await _fila(escenario.a.id)).intentos_fallidos == 0
     assert (await client.post(f"/usuarios/{uuid.uuid4()}/desbloquear", headers=escenario.ti.headers)).status_code == 404
+
+
+# =====================================================================================
+# Contraseña temporal
+# =====================================================================================
+
+async def test_clave_temporal_reemplaza_la_anterior_y_desbloquea(client, escenario):
+    async with async_session() as db:
+        u = (await db.execute(select(User).where(User.id == escenario.a.id))).scalar_one()
+        u.intentos_fallidos = 3
+        u.bloqueado_hasta = datetime.now(timezone.utc) + timedelta(minutes=10)
+        await db.commit()
+
+    r = await client.post(f"/usuarios/{escenario.a.id}/clave-temporal", headers=escenario.ti.headers)
+    assert r.status_code == 200, r.text
+    clave = r.json()["password"]
+    assert len(clave) == 12 and not set(clave) & set("0O1lI")
+    assert r.headers["cache-control"] == "no-store"
+    fila = await _fila(escenario.a.id)
+    assert fila.hashed_password != clave and fila.updated_by == str(escenario.ti.id)
+    assert fila.intentos_fallidos == 0 and fila.bloqueado_hasta is None
+
+    nueva = await client.post("/auth/login", data={"username": escenario.a.email, "password": clave})
+    assert nueva.status_code == 200
+    vieja = await client.post("/auth/login", data={"username": escenario.a.email, "password": CLAVE})
+    assert vieja.status_code == 401
+
+    otra = await client.post(f"/usuarios/{escenario.a.id}/clave-temporal", headers=escenario.ti.headers)
+    assert otra.json()["password"] != clave                              # cada vez es distinta
+
+
+async def test_clave_temporal_reglas(client, escenario):
+    h = escenario.ti.headers
+    antes = (await _fila(escenario.ti.id)).hashed_password
+    r = await client.post(f"/usuarios/{escenario.ti.id}/clave-temporal", headers=h)
+    assert r.status_code == 409 and "Mi cuenta" in r.json()["detail"]
+    assert (await _fila(escenario.ti.id)).hashed_password == antes
+    await client.post(f"/usuarios/{escenario.a.id}/desactivar", headers=h)
+    r = await client.post(f"/usuarios/{escenario.a.id}/clave-temporal", headers=h)
+    assert r.status_code == 409 and "desactivado" in r.json()["detail"]
+    assert (await client.post(f"/usuarios/{uuid.uuid4()}/clave-temporal", headers=h)).status_code == 404

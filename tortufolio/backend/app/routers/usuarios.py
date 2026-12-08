@@ -1,6 +1,7 @@
+import secrets                                        # aleatorios seguros para contraseñas (random NO sirve)
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -9,13 +10,17 @@ from app.core.enums import Facultad, RolUsuario
 from app.core.security import hash_password
 from app.models.user import User
 from app.routers.auth import require_role
-from app.schemas.user import UserCreate, UserRead, UserUpdate
+from app.schemas.user import ClaveTemporal, UserCreate, UserRead, UserUpdate
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 
 # Todo este router es solo para TI (rol bajo): cada endpoint lo exige con require_role(RolUsuario.bajo).
 # Como quien actúa es siempre un bajo activo y no puede cambiarse el rol ni desactivarse a sí mismo,
 # el sistema nunca se queda sin ningún usuario bajo activo.
+
+# Contraseña temporal: sin 0/O ni 1/l/I, porque se dicta o se copia a mano.
+ALFABETO_TEMPORAL = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+LARGO_TEMPORAL = 12
 
 
 # --- Funciones auxiliares ---
@@ -163,3 +168,29 @@ async def desbloquear_usuario(
     await db.commit()
     await db.refresh(user)
     return user
+
+
+@router.post("/{user_id}/clave-temporal", response_model=ClaveTemporal)
+async def asignar_clave_temporal(
+    user_id: UUID,
+    response: Response,                                   # para agregar una cabecera a la respuesta
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_role(RolUsuario.bajo)),
+):
+    """Para quien olvidó su contraseña: genera una nueva, la devuelve UNA vez y desbloquea la cuenta.
+    Cambiarla después es voluntario (POST /auth/cambiar-password)."""
+    user = await _get_user_or_404(db, user_id)
+    if user.id == current_user.id:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Para cambiar tu propia contraseña usa Mi cuenta")
+    if not user.is_active:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El usuario está desactivado")
+
+    clave = "".join(secrets.choice(ALFABETO_TEMPORAL) for _ in range(LARGO_TEMPORAL))
+    user.hashed_password = hash_password(clave)           # en la base solo queda el hash
+    user.intentos_fallidos = 0                            # quien la olvidó suele haber quedado bloqueado
+    user.bloqueado_hasta = None
+    user.updated_by = str(current_user.id)
+    await db.commit()
+
+    response.headers["Cache-Control"] = "no-store"        # que ningún navegador ni intermediario la guarde
+    return ClaveTemporal(password=clave)

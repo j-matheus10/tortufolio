@@ -1,0 +1,9 @@
+/* Piezas que comparten las pantallas del bloque 4. */
+.formulario { max-width: 42rem; }
+.item { border-top: 1px solid var(--borde); padding: .8rem 0; overflow-wrap: anywhere; }
+.texto { white-space: pre-line; margin: .4rem 0; overflow-wrap: anywhere; }   /* respeta los saltos de línea */
+.casilla { display: block; margin-bottom: .7rem; }
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.lista { list-style: none; margin-top: .4rem; max-height: 12rem; overflow: auto; font-size: .85rem; }
+.clave { font-size: 1.4rem; letter-spacing: .08em; margin: .5rem 0; user-select: all; }   /* un clic la selecciona entera */
+.clave + p { margin-bottom: .7rem; }

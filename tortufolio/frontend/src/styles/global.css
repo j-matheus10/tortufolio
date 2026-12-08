@@ -1,0 +1,64 @@
+/* Estilos globales, tomados de la demo aprobada. Los de cada componente van en sus .module.css */
+
+/* ===== 1. VARIABLES DE COLOR (cambiar la paleta = cambiar solo este bloque) ===== */
+:root {
+  --fondo: #f4f6f3;       /* color de la página */
+  --tarjeta: #ffffff;     /* color de las cajas */
+  --texto: #17231c;       /* texto principal */
+  --suave: #4d5c53;       /* texto secundario */
+  --borde: #d5ddd7;       /* líneas divisorias */
+  --marca: #1f6f4a;       /* verde principal (botones, enlaces) */
+  --sobre-marca: #ffffff; /* texto encima del verde */
+  --marca-suave: #e2f0e8; /* fondo verde claro */
+  --ok: #17603a;          /* estado: aprobado */
+  --aviso: #7a4d00;       /* estado: en revisión */
+  --mal: #9b1c1c;         /* estado: pendiente o error */
+}
+/* RNF-13: modo oscuro */
+:root[data-oscuro="true"] {
+  --fondo: #101713; --tarjeta: #19221d; --texto: #eaf1ec; --suave: #b3c2b8;
+  --borde: #33423a; --marca: #6fd3a0; --sobre-marca: #08150e; --marca-suave: #21352a;
+  --ok: #7fdca9; --aviso: #f2c368; --mal: #ffaaa5;
+  color-scheme: dark;     /* casillas y listas del navegador también en oscuro */
+}
+/* RNF-13: alto contraste (va después para ganar sobre el modo oscuro) */
+:root[data-contraste="true"] {
+  --fondo: #000; --tarjeta: #000; --texto: #fff; --suave: #fff; --borde: #fff;
+  --marca: #ffe600; --sobre-marca: #000; --marca-suave: #222;
+  --ok: #7dff9b; --aviso: #ffe600; --mal: #ff9d9d;
+  color-scheme: dark;
+}
+/* RNF-13: "lupa", agranda todo porque las medidas usan rem */
+:root[data-lupa="true"] { font-size: 125%; }
+
+/* ===== 2. BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }  /* quita márgenes; el padding no suma ancho */
+body {
+  font-family: system-ui, Segoe UI, Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  min-width: 1024px;      /* ERS: solo computador */
+  line-height: 1.5;
+}
+a { color: var(--marca); }
+h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+h2 { font-size: 1.05rem; margin-bottom: .75rem; }
+
+/* Campos de formulario */
+input[type=text], input[type=email], input[type=password], input[type=date], select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem;
+  border: 1px solid var(--suave);
+  border-radius: .4rem;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+}
+
+input[type=file]:not([hidden]) { display: block; max-width: 100%; margin-top: .25rem; font: inherit; }  /* bajo su etiqueta */
+
+/* Tablas (se usan desde el bloque 2) */
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--borde); }

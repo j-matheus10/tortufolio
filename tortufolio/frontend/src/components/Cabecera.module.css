@@ -1,0 +1,14 @@
+/* Mismos valores que el <header> de la demo */
+.cabecera {
+  display: flex;
+  justify-content: space-between;   /* logo a la izquierda, controles a la derecha */
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1.5rem;
+  background: var(--tarjeta);
+  border-bottom: 1px solid var(--borde);
+}
+.logo { font-weight: 800; font-size: 1.2rem; }
+.derecha { display: flex; align-items: center; gap: 1rem; font-size: .85rem; }
+.quien { border-left: 1px solid var(--borde); padding-left: 1rem; }
+.cuenta { font-weight: 700; color: var(--texto); }       /* tu nombre abre "Mi cuenta" */

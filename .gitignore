@@ -5,3 +5,4 @@ storage/
 __pycache__/         
 Claude outputs/      
 node_modules/      
+respaldos/
