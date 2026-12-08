@@ -1,0 +1,7 @@
+.env                 
+storage/             
+.coverage          
+.pytest_cache/      
+__pycache__/         
+Claude outputs/      
+node_modules/      

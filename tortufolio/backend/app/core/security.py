@@ -34,7 +34,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 def create_access_token(data: dict) -> str:
     """
     Genera un token JWT firmado.
-    data ejemplo: {"sub": "usuario@email.com", "rol": "gestor"}
+    data ejemplo: {"sub": "usuario@email.com", "rol": "miembro DIT"}
     """
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)

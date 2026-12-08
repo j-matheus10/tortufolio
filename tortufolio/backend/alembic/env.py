@@ -2,6 +2,7 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config, pool
 from alembic import context
 import os
+from app.models import user,project,document,project_member
 
 # Importa tus modelos para que Alembic los "vea"
 from app.models import Base
