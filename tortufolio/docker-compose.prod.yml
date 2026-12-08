@@ -1,0 +1,66 @@
+# TortuFolio para la DEMO (producción). Se usa en el servidor; el desarrollo sigue con docker-compose.yml.
+# Guía paso a paso: DESPLIEGUE.md
+name: tortufolio_demo                  # nombre propio: su base no se mezcla con la de desarrollo
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped            # vuelve a arrancar si el servidor se reinicia
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: solo se da por lista cuando PostgreSQL ya terminó de crearse y acepta conexiones
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      retries: 10
+    # sin "ports": nadie fuera de Docker puede conectarse a la base
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    # Sin --reload y sin montar el código: corre lo que quedó dentro de la imagen.
+    # Un solo proceso a propósito: el envío de newsletter lleva su estado en memoria.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      - ./storage:/storage             # los archivos subidos quedan en el servidor
+    depends_on:
+      db:
+        condition: service_healthy
+    # sin "ports": solo Nginx puede llegar al backend
+
+  # Nginx: la única puerta de entrada. Entrega el frontend compilado y reenvía /api al backend.
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"            # solo el propio servidor; desde fuera se llega por Tailscale Funnel
+    depends_on:
+      - backend
+
+  # Correo de prueba: atrapa la newsletter. No envía nada a internet.
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  # Copia diaria de la base y de storage/ en ./respaldos (se conservan 7). Ver scripts/LEEME.md
+  respaldo:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    entrypoint: ["sh", "/scripts/respaldar.sh"]
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./storage:/storage:ro
+      - ./respaldos:/respaldos
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
