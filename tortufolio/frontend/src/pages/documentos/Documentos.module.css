@@ -1,0 +1,53 @@
+/* Estilos de Documentos, tomados de la demo (.maestro, .lista, .fila, .estado). */
+
+/* Pestañas Archivos / Plantillas */
+.pestanas { display: flex; gap: .25rem; border-bottom: 1px solid var(--borde); margin-bottom: 1rem; }
+.pestana {
+  background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: .5rem .9rem; font: inherit; color: var(--texto); cursor: pointer;
+}
+.pestana[aria-pressed="true"] { border-bottom-color: var(--marca); font-weight: 700; }
+
+/* RS-10 maestro-detalle: lista de ancho fijo y el resto para el detalle */
+.maestro { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; align-items: start; }
+.detalle { min-width: 0; }                      /* permite que la tabla se desplace en vez de ensanchar */
+.lista h2 { margin-bottom: .5rem; }
+.proyecto {
+  display: block; width: 100%; text-align: left; background: none; border: 0;
+  border-radius: .4rem; padding: .6rem; font: inherit; color: var(--texto); cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.proyecto:hover { background: var(--marca-suave); }
+.proyecto[aria-current="true"] { background: var(--marca-suave); font-weight: 700; }
+
+.encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+
+/* Estado de la documentación: mismos colores que la demo */
+.ok { color: var(--ok); }
+.aviso { color: var(--aviso); }
+.mal { color: var(--mal); }
+
+/* Filtros en una línea que salta si no cabe */
+.filtros { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin-bottom: .8rem; }
+.filtros label { flex: 1 1 9rem; margin-bottom: 0; }
+.botones { display: flex; gap: .4rem; }
+
+.cuenta { color: var(--suave); font-size: .85rem; margin-bottom: .4rem; }
+.conDesplazamiento { overflow-x: auto; }        /* con la lupa o ventanas angostas */
+.detalleFila { display: block; color: var(--suave); }
+.conDesplazamiento td { overflow-wrap: anywhere; min-width: 7rem; }
+
+/* Acciones con aspecto de enlace, como en la demo */
+.acciones { display: flex; flex-wrap: wrap; gap: .1rem .7rem; }
+td.acciones { display: table-cell; }            /* una celda no puede ser "flex" sin descuadrar la fila */
+td.acciones .accion { margin-right: .7rem; }
+.accion {
+  background: none; border: 0; padding: .15rem 0; font: inherit;
+  color: var(--marca); text-decoration: underline; cursor: pointer; white-space: nowrap;
+}
+.accion:disabled { opacity: .6; cursor: wait; }
+
+.versiones td { background: var(--marca-suave); }
+.versiones ul { list-style: none; }
+.versiones li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .25rem 0; }
+.versiones .accion { color: var(--texto); }     /* sobre el fondo suave, para mantener el contraste */

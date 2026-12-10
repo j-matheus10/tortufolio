@@ -1,0 +1,16 @@
+.marco {
+  display: grid;
+  grid-template-columns: 15rem 1fr;   /* 2 columnas: menú fijo y el resto */
+  min-height: 90vh;
+}
+.menu { background: var(--tarjeta); border-right: 1px solid var(--borde); padding: 1rem; }
+.enlace {
+  display: block;
+  padding: .55rem .75rem;
+  border-radius: .4rem;
+  text-decoration: none;
+  color: var(--texto);
+}
+.enlace:hover, .enlace:focus-visible { background: var(--marca-suave); }
+.activo { background: var(--marca-suave); font-weight: 700; }  /* sección en la que estás */
+.contenido { padding: 1.5rem; min-width: 0; }

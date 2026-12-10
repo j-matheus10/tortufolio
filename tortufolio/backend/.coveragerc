@@ -1,0 +1,5 @@
+[run]
+# SQLAlchemy async ejecuta parte de su trabajo dentro de "greenlets" y el código de los endpoints
+# corre en hilos (archivos, ZIP). Sin esta línea, coverage no ve las líneas ejecutadas en ellos
+# y el porcentaje saldría más bajo de lo real.
+concurrency = greenlet,thread

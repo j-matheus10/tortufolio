@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:5432:5432"   # solo este computador (pgAdmin funciona); la red no ve la BD
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tortufolio_user"]
+      interval: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/code
+      - ./storage:/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Copia diaria de la base y de storage/ en ./respaldos (se conservan 7). Ver scripts/LEEME.md
+  respaldo:
+    image: postgres:16-alpine          # la misma imagen que "db": trae pg_dump de la misma versión
+    restart: unless-stopped
+    env_file: .env
+    entrypoint: ["sh", "/scripts/respaldar.sh"]   # en vez de arrancar un PostgreSQL, ejecuta el script
+    volumes:
+      - ./scripts:/scripts:ro          # ro = solo lectura
+      - ./storage:/storage:ro          # puede copiar los archivos, no modificarlos
+      - ./respaldos:/respaldos         # aquí quedan las copias, en tu PC
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Servidor de correo de PRUEBA: atrapa los correos y los muestra en http://localhost:8025. No envía nada fuera.
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"   # la bandeja, solo para este computador. El SMTP (1025) queda interno en Docker.
+
+  # Frontend en modo DESARROLLO (Vite). Abrir en http://localhost:3000
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8000     # a dónde reenvía el proxy /api
+      VIGILAR_POR_SONDEO: "true"       # en Windows, para que recargue al guardar un archivo
+    ports:
+      - "127.0.0.1:3000:3000"          # solo este computador: Vite no es para exponer a internet
+    volumes:
+      - ./frontend:/app                # tu código, para ver los cambios sin reconstruir
+      - /app/node_modules              # conserva las dependencias instaladas dentro de la imagen
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

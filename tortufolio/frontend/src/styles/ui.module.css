@@ -1,0 +1,31 @@
+/* Piezas reutilizables de la demo. Se usan así: className={ui.tarjeta} */
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: .6rem;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+}
+.angosta { max-width: 24rem; margin: 3rem auto; }   /* tarjeta centrada del login */
+.sub { color: var(--suave); margin-bottom: 1.25rem; }
+.nota { color: var(--suave); font-size: .82rem; margin-top: 1rem; }
+.estado { padding: 3rem; text-align: center; }
+.campo { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .7rem; }
+
+.boton, .secundario {
+  display: inline-block;
+  border: 1px solid var(--marca);
+  border-radius: .4rem;
+  padding: .5rem .9rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.boton { background: var(--marca); color: var(--sobre-marca); }
+.secundario { background: transparent; color: var(--marca); }
+.boton:disabled { opacity: .6; cursor: wait; }
+
+/* Mensajes: el color acompaña, pero el texto ya dice qué pasó */
+.error, .exito { border: 1px solid; border-radius: .4rem; padding: .5rem .7rem; margin-bottom: .8rem; font-size: .88rem; }
+.error { color: var(--mal); }
+.exito { color: var(--ok); }
