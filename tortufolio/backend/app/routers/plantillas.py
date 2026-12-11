@@ -10,13 +10,13 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.dependencias import GESTORES, get_current_user, politica_actual, require_role
 from app.models.plantilla import Plantilla
 from app.models.user import User
-from app.routers.auth import get_current_user, politica_actual, require_role
-from app.routers.proyectos import GESTORES
 from app.schemas.plantilla import PlantillaRead
 from app.services import auditoria, storage
 from app.services.permisos import PoliticaAcceso
+from app.services.validaciones_subida import SolicitudDeArchivo, validar_plantilla
 
 router = APIRouter(prefix="/plantillas", tags=["Plantillas"])
 
@@ -59,10 +59,9 @@ async def subir_plantilla(
     current_user: User = Depends(require_role(*GESTORES)),     # el investigador recibe 403
 ):
     """Sube una plantilla. Mismos formatos y máximo de 10 MB que los documentos."""
-    filename = storage.sanitize_filename(archivo.filename)
-    if not filename:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="El archivo no tiene nombre")
-    ext = storage.validar_extension(filename)                                   # 415
+    solicitud = SolicitudDeArchivo(archivo=archivo)
+    await validar_plantilla(solicitud)                      # 400 sin nombre, 415 extensión no permitida
+    filename, ext = solicitud.nombre, solicitud.extension
     ruta, tamano = await storage.guardar_archivo(archivo, "plantillas", ext)    # 413 / 400
 
     plantilla = Plantilla(

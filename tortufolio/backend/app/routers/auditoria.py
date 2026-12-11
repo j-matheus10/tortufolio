@@ -7,10 +7,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.dependencias import GESTORES, require_role
 from app.models.auditoria import AuditoriaLog
 from app.models.user import User
-from app.routers.auth import require_role
-from app.routers.proyectos import GESTORES
 from app.schemas.auditoria import AuditoriaRead
 
 router = APIRouter(prefix="/auditoria", tags=["Auditoría"])

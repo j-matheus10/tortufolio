@@ -7,12 +7,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
+from app.core.dependencias import GESTORES, get_current_user, politica_actual, require_role
 from app.models.project_member import ProjectMember
 from app.models.user import User
-from app.routers.auth import get_current_user, politica_actual, require_role
-from app.routers.proyectos import GESTORES, get_visible_project
 from app.schemas.project_member import MemberAdd, MemberRead
-from app.services.permisos import PoliticaAcceso
+from app.services.permisos import PoliticaAcceso, get_visible_project
 
 # {project_id} está en el prefijo: todas las rutas lo reciben como parámetro
 router = APIRouter(prefix="/proyectos/{project_id}/miembros", tags=["Miembros"])

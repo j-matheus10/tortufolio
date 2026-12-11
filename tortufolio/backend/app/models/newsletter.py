@@ -2,6 +2,7 @@ import uuid
 from sqlalchemy import Boolean, CheckConstraint, Column, DateTime, ForeignKey, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+from app.core.enums import EstadoDestinatario
 from app.models.base import Base, AuditMixin
 
 
@@ -21,7 +22,10 @@ class NewsletterDestinatario(Base):
     __tablename__ = "newsletter_destinatarios"
     # Texto en vez de ENUM; esta restricción hace que PostgreSQL rechace cualquier otro valor.
     __table_args__ = (
-        CheckConstraint("estado IN ('pendiente', 'enviado', 'fallido')", name="ck_destinatario_estado"),
+        CheckConstraint(
+            "estado IN (" + ", ".join(f"'{e.value}'" for e in EstadoDestinatario) + ")",   # los valores salen del Enum
+            name="ck_destinatario_estado",
+        ),
     )
 
     # PK compuesta: una persona aparece una sola vez en cada envío.
@@ -30,7 +34,7 @@ class NewsletterDestinatario(Base):
 
     # La dirección a la que se envió. Es un dato histórico: si la persona cambia de correo, esto no cambia.
     email = Column(String(255), nullable=False)
-    estado = Column(String(10), nullable=False, default="pendiente")
+    estado = Column(String(10), nullable=False, default=EstadoDestinatario.pendiente.value)
     error = Column(String(500), nullable=True)                               # motivo, solo si falló
     enviado_en = Column(DateTime(timezone=True), nullable=True)
 

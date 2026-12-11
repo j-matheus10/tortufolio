@@ -6,35 +6,15 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.enums import RolUsuario
+from app.core.dependencias import GESTORES, get_current_user, politica_actual, require_role
 from app.models.project import Project
 from app.models.user import User
-from app.routers.auth import get_current_user, politica_actual, require_role
 from app.schemas.project import EstadoDocumentacionUpdate, ProjectCreate, ProjectRead, ProjectUpdate
 from app.services import auditoria
 from app.services.eventos import Evento, TipoEvento, bus
-from app.services.permisos import PoliticaAcceso, politica_para
+from app.services.permisos import PoliticaAcceso, get_visible_project
 
 router = APIRouter(prefix="/proyectos", tags=["Proyectos"])   # todas las rutas empiezan con /proyectos
-
-GESTORES = (RolUsuario.medio, RolUsuario.bajo)   # roles que pueden crear, editar y archivar
-
-
-# --- Función auxiliar: busca un proyecto aplicando la regla de visibilidad ---
-
-async def get_visible_project(db: AsyncSession, project_id: UUID, user: User) -> Project:
-    politica = politica_para(user.rol)
-    # La política del rol restringe los proyectos visibles (el investigador: solo donde participa o participó)...
-    stmt = politica.filtrar_proyectos(select(Project).where(Project.id == project_id), user)
-    if not politica.ve_archivados():              # ...y decide si los archivados cuentan como visibles
-        stmt = stmt.where(Project.archivado_en.is_(None))
-    result = await db.execute(stmt)
-    project = result.scalar_one_or_none()
-    if project is None:
-        # 404 tanto si no existe como si no puede verlo: así no se revela que existe.
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Proyecto no encontrado")
-    return project
-
 
 # --- Endpoints ---
 # ORDEN IMPORTANTE: "/archivados" va ANTES de "/{project_id}"; si no, FastAPI intentaría

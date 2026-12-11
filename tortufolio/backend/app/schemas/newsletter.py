@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, StringConstraints
 
-from app.core.enums import RolUsuario
+from app.core.enums import EstadoDestinatario, RolUsuario
 
 
 class NewsletterCreate(BaseModel):
@@ -28,7 +28,7 @@ class DestinatarioResultado(BaseModel):
     user_id: UUID
     nombre: str
     email: str
-    estado: str                      # "pendiente" | "enviado" | "fallido"
+    estado: EstadoDestinatario
     error: str | None
     enviado_en: datetime | None
 

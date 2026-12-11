@@ -1,63 +1,25 @@
-"""Dashboard "línea de tiempo" (RS-11). Solo LEE datos: no modifica nada, por eso no registra auditoría."""
-from datetime import date, datetime, timezone
+"""Dashboard "línea de tiempo" (RS-11). Solo LEE datos: no modifica nada, por eso no registra auditoría.
+Las reglas (qué fase es un proyecto, si está atrasado, cómo se ordena) viven en services/linea_tiempo.py."""
+from datetime import date
 from uuid import UUID
-from zoneinfo import ZoneInfo              # zonas horarias de la librería estándar
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.dependencias import get_current_user, politica_actual
 from app.core.enums import EstadoDocumentacion, EstadoProyecto
 from app.models.auditoria import AuditoriaLog
 from app.models.project import Project
 from app.models.user import User
-from app.routers.auth import get_current_user, politica_actual
-from app.routers.proyectos import get_visible_project
 from app.schemas.auditoria import AuditoriaRead
 from app.schemas.dashboard import LineaDeTiempo, ProyectoLinea, TotalesLinea
+from app.services.linea_tiempo import clasificar, clave_orden, esta_atrasado, hoy_chile
 from app.services.metas import avance_por_proyecto
-from app.services.permisos import PoliticaAcceso
+from app.services.permisos import PoliticaAcceso, get_visible_project
 
 router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
-
-ZONA_CHILE = ZoneInfo("America/Santiago")  # sabe cuándo hay horario de verano e invierno
-
-
-# --- Reglas de negocio (funciones sin base de datos: fáciles de leer y de probar) ---
-
-def hoy_chile(ahora: datetime | None = None) -> date:
-    """Qué día es en Chile. El contenedor corre en UTC, así que date.today() ya diría "mañana" en la noche.
-    'ahora' solo lo usan los tests para fijar un instante concreto."""
-    ahora = ahora or datetime.now(timezone.utc)
-    return ahora.astimezone(ZONA_CHILE).date()
-
-
-def clasificar(estado: EstadoProyecto, inicio: date | None, hoy: date) -> str:
-    """Decide la fase. Manda el estado y después la fecha de inicio:
-       cerrado                       -> "pasado" (tenga las fechas que tenga)
-       activo que empieza después    -> "futuro"
-       cualquier otro activo         -> "actual" (incluye los sin fechas y los atrasados)"""
-    if estado == EstadoProyecto.cerrado:
-        return "pasado"
-    if inicio is not None and inicio > hoy:     # '>' estricto: el que empieza HOY ya es actual
-        return "futuro"
-    return "actual"
-
-
-def esta_atrasado(estado: EstadoProyecto, termino: date | None, hoy: date) -> bool:
-    """Atrasado = sigue activo y su término fue ANTES de hoy (el día del término todavía está a tiempo)."""
-    return estado == EstadoProyecto.activo and termino is not None and termino < hoy
-
-
-def _clave_orden(fecha: date | None, descendente: bool, proyecto: ProyectoLinea) -> tuple:
-    """Clave para sorted(). Python compara las tuplas elemento por elemento:
-       1) los sin fecha al final (False va antes que True)
-       2) la fecha convertida a número de días; con signo negativo se invierte el orden
-       3) nombre e id para desempatar, así el orden es siempre el mismo"""
-    numero = 0 if fecha is None else fecha.toordinal()
-    return (fecha is None, -numero if descendente else numero, proyecto.name.lower(), str(proyecto.id))
-
 
 # --- Endpoints ---
 
@@ -118,9 +80,9 @@ async def linea_de_tiempo(
         )
 
     # Orden de cada grupo: lo más relevante primero.
-    fases["pasado"].sort(key=lambda p: _clave_orden(p.end_date, True, p))      # terminado más recientemente
-    fases["actual"].sort(key=lambda p: _clave_orden(p.end_date, False, p))     # vence antes (atrasados arriba)
-    fases["futuro"].sort(key=lambda p: _clave_orden(p.start_date, False, p))   # empieza antes
+    fases["pasado"].sort(key=lambda p: clave_orden(p.end_date, True, p))      # terminado más recientemente
+    fases["actual"].sort(key=lambda p: clave_orden(p.end_date, False, p))     # vence antes (atrasados arriba)
+    fases["futuro"].sort(key=lambda p: clave_orden(p.start_date, False, p))   # empieza antes
 
     # **fases reparte el diccionario como pasado=..., actual=..., futuro=...
     return LineaDeTiempo(**fases, totales=TotalesLinea(**{fase: len(lista) for fase, lista in fases.items()}))

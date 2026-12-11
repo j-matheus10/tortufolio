@@ -2,82 +2,24 @@ import math
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from jose import JWTError
 
 from app.core.database import get_db
-from app.core.security import hash_password, verify_password, create_access_token, decode_access_token
+from app.core.dependencias import get_current_user
+from app.core.security import hash_password, verify_password, create_access_token
 from app.core.enums import RolUsuario
 from app.models.user import User
 from app.schemas.user import UserRegister, UserRead, UserSelfUpdate, PasswordChange, Token
 from app.services.cuentas import MENSAJE_EMAIL_REPETIDO, guardar_usuario_nuevo
-from app.services.permisos import PoliticaAcceso, politica_para
 from app.services.usuario_factory import fabrica_para
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
-
 # Protección contra fuerza bruta (RNF-05)
 MAX_INTENTOS = 5          # logins fallidos seguidos que se toleran
 BLOQUEO_MINUTOS = 15      # cuánto dura el bloqueo
-
-
-# --- Dependencias de seguridad ---
-
-async def get_current_user(
-    token: str = Depends(oauth2_scheme),
-    db: AsyncSession = Depends(get_db),
-) -> User:
-    """
-    Dependencia que protege cualquier endpoint.
-    Uso: current_user: User = Depends(get_current_user)
-    """
-    credentials_exception = HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Token inválido o expirado",
-        headers={"WWW-Authenticate": "Bearer"},
-    )
-
-    try:
-        payload = decode_access_token(token)
-        email: str = payload.get("sub")
-        if email is None:
-            raise credentials_exception
-    except JWTError:
-        raise credentials_exception
-
-    result = await db.execute(select(User).where(User.email == email))
-    user = result.scalar_one_or_none()
-
-    if user is None or not user.is_active:
-        raise credentials_exception
-
-    return user
-
-
-def politica_actual(current_user: User = Depends(get_current_user)) -> PoliticaAcceso:
-    """Dependencia que entrega la política de acceso del rol del usuario logueado (patrón Strategy).
-    Uso: politica: PoliticaAcceso = Depends(politica_actual)
-    El endpoint pregunta (politica.ve_archivados()) sin mirar el rol."""
-    return politica_para(current_user.rol)
-
-
-def require_role(*allowed_roles: RolUsuario):
-    """
-    Fábrica de dependencias que restringe un endpoint a ciertos roles.
-    Uso: @router.get("/ruta", dependencies=[Depends(require_role(RolUsuario.bajo))])
-    """
-    async def role_checker(current_user: User = Depends(get_current_user)):
-        if current_user.rol not in allowed_roles:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail=f"Se requiere rol: {', '.join(r.value for r in allowed_roles)}",
-            )
-        return current_user
-    return role_checker
 
 
 # --- Endpoints ---

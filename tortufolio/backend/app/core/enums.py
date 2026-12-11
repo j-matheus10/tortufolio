@@ -45,3 +45,16 @@ class EstadoDocumentacion(str, enum.Enum):
     en_progreso = "en_progreso"     # se están subiendo documentos
     en_revision = "en_revision"     # la DIT está revisando lo entregado
     aprobada = "aprobada"           # documentación completa y aceptada
+
+
+class EstadoDestinatario(str, enum.Enum):
+    """
+    Resultado del envío de una newsletter para UNA persona (RS-06).
+    Antes eran tres textos sueltos ("pendiente", "enviado", "fallido") repetidos en el servicio, el router y el
+    modelo: un error de tipeo no daba ningún error. Ahora se escriben en un solo lugar.
+    La columna de la base sigue siendo texto (con su restricción CHECK), así que no hay migración:
+    como el Enum es un str, EstadoDestinatario.enviado == "enviado".
+    """
+    pendiente = "pendiente"     # todavía no se intenta (o se está enviando)
+    enviado = "enviado"         # el servidor de correo lo aceptó
+    fallido = "fallido"         # el envío falló; se puede reintentar

@@ -6,10 +6,10 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.dependencias import require_role
 from app.core.enums import Facultad, RolUsuario
 from app.core.security import hash_password
 from app.models.user import User
-from app.routers.auth import require_role
 from app.schemas.user import ClaveTemporal, UserCreate, UserRead, UserUpdate
 from app.services.cuentas import MENSAJE_EMAIL_REPETIDO, guardar_usuario_nuevo
 from app.services.usuario_factory import fabrica_para

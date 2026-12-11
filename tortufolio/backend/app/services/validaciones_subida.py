@@ -7,6 +7,8 @@ semáforo: si la regla 2 falla, las reglas 3 a 6 ni se miran.
 
     permiso → proyecto no archivado → proyecto no cerrado → nombre → extensión → cupo
 
+Las plantillas reutilizan los eslabones de nombre y extensión (CADENA_DE_PLANTILLA).
+
 El orden importa y es el mismo de antes:
   * las reglas baratas van primero y no tocan la base de datos más que lo necesario;
   * el cupo va ÚLTIMO porque bloquea la fila del proyecto hasta el commit (with_for_update): así el bloqueo
@@ -36,23 +38,29 @@ MAX_ARCHIVOS = 15   # RS-09: máximo de archivos activos por proyecto (cada vers
 
 
 @dataclass
-class SolicitudDeSubida:
-    """Todo lo que los eslabones necesitan, en un solo objeto (así cada eslabón recibe un único argumento).
+class SolicitudDeArchivo:
+    """Lo mínimo de cualquier archivo que se sube: el archivo mismo y lo que se descubre al validarlo.
     Los campos 'nombre' y 'extension' empiezan vacíos: los llenan los eslabones ValidarNombre y ValidarExtension,
-    y quien guarda el archivo los lee después, ya validados."""
-    db: AsyncSession
-    proyecto: Project
-    usuario: User
+    y quien guarda el archivo los lee después, ya validados. Las plantillas usan esta solicitud tal cual."""
     archivo: UploadFile
     nombre: str = ""          # nombre limpio, lo llena ValidarNombre
     extension: str = ""       # extensión en minúsculas y sin punto, la llena ValidarExtension
+
+
+@dataclass(kw_only=True)
+class SolicitudDeSubida(SolicitudDeArchivo):
+    """La subida de un documento a un proyecto: el archivo más el contexto que piden las reglas de negocio
+    (quién sube, a qué proyecto y la sesión de la base). kw_only: se arma siempre con nombres."""
+    db: AsyncSession
+    proyecto: Project
+    usuario: User
 
 
 class Eslabon(ABC):
     """Un paso de la cadena."""
 
     @abstractmethod
-    async def validar(self, solicitud: SolicitudDeSubida) -> None:
+    async def validar(self, solicitud) -> None:
         """No devuelve nada si la regla se cumple; si no, lanza HTTPException."""
 
 
@@ -81,9 +89,9 @@ class ValidarProyectoNoCerrado(Eslabon):
 
 
 class ValidarNombre(Eslabon):
-    """El archivo debe traer un nombre. Lo deja limpio en solicitud.nombre."""
+    """El archivo debe traer un nombre. Lo deja limpio en solicitud.nombre. Sirve para cualquier SolicitudDeArchivo."""
 
-    async def validar(self, solicitud: SolicitudDeSubida) -> None:
+    async def validar(self, solicitud: SolicitudDeArchivo) -> None:
         nombre = storage.sanitize_filename(solicitud.archivo.filename)
         if not nombre:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="El archivo no tiene nombre")
@@ -92,9 +100,9 @@ class ValidarNombre(Eslabon):
 
 class ValidarExtension(Eslabon):
     """La extensión debe ser una de las permitidas (415 si no). La deja en solicitud.extension.
-    Va después de ValidarNombre porque lee solicitud.nombre."""
+    Va después de ValidarNombre porque lee solicitud.nombre. Sirve para cualquier SolicitudDeArchivo."""
 
-    async def validar(self, solicitud: SolicitudDeSubida) -> None:
+    async def validar(self, solicitud: SolicitudDeArchivo) -> None:
         solicitud.extension = storage.validar_extension(solicitud.nombre)
 
 
@@ -134,7 +142,24 @@ CADENA_DE_SUBIDA: tuple[Eslabon, ...] = (
 )
 
 
-async def validar_subida(solicitud: SolicitudDeSubida) -> None:
-    """Recorre la cadena en orden. El primer eslabón que falla lanza su error y corta el recorrido."""
-    for eslabon in CADENA_DE_SUBIDA:
+# Las plantillas no pertenecen a un proyecto: solo se revisan el nombre y la extensión, con los MISMOS eslabones.
+CADENA_DE_PLANTILLA: tuple[Eslabon, ...] = (
+    ValidarNombre(),
+    ValidarExtension(),
+)
+
+
+async def _recorrer(cadena: tuple[Eslabon, ...], solicitud) -> None:
+    """Pasa la solicitud por cada eslabón, en orden. El primero que falla lanza su error y corta el recorrido."""
+    for eslabon in cadena:
         await eslabon.validar(solicitud)
+
+
+async def validar_subida(solicitud: SolicitudDeSubida) -> None:
+    """Valida la subida de un documento a un proyecto con la cadena completa."""
+    await _recorrer(CADENA_DE_SUBIDA, solicitud)
+
+
+async def validar_plantilla(solicitud: SolicitudDeArchivo) -> None:
+    """Valida la subida de una plantilla: nombre y extensión."""
+    await _recorrer(CADENA_DE_PLANTILLA, solicitud)

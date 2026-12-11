@@ -19,7 +19,9 @@ TI y DIT responden igual a las cuatro preguntas, así que comparten una base (Po
 clase por cada rol de todos modos: si mañana difieren, se cambia solo la que corresponda.
 """
 from abc import ABC, abstractmethod
+from uuid import UUID
 
+from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql import Select
@@ -123,3 +125,19 @@ _POLITICAS: dict[RolUsuario, PoliticaAcceso] = {
 def politica_para(rol: RolUsuario) -> PoliticaAcceso:
     """Devuelve la política del rol. Es el único lugar donde se decide cuál usar."""
     return _POLITICAS[rol]
+
+
+async def get_visible_project(db: AsyncSession, project_id: UUID, user: User) -> Project:
+    """Busca un proyecto aplicando la regla de visibilidad del rol del usuario. 404 si no existe o no lo ve.
+    Es la barrera de permisos que usan todos los routers antes de tocar un proyecto o algo que cuelga de él."""
+    politica = politica_para(user.rol)
+    # La política del rol restringe los proyectos visibles (el investigador: solo donde participa o participó)...
+    stmt = politica.filtrar_proyectos(select(Project).where(Project.id == project_id), user)
+    if not politica.ve_archivados():              # ...y decide si los archivados cuentan como visibles
+        stmt = stmt.where(Project.archivado_en.is_(None))
+    result = await db.execute(stmt)
+    project = result.scalar_one_or_none()
+    if project is None:
+        # 404 tanto si no existe como si no puede verlo: así no se revela que existe.
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Proyecto no encontrado")
+    return project

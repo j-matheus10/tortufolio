@@ -180,3 +180,33 @@ async def test_el_cupo_solo_cuenta_archivos_activos(client, escenario, monkeypat
     assert (await client.post(f"/documentos/{r.json()['id']}/archivar", headers=escenario.dit.headers)).status_code == 200
     async with async_session() as db:
         await ValidarCupo().validar(await _solicitud(db, escenario, escenario.dit))     # el archivado ya no ocupa lugar
+
+
+# --- Las plantillas reutilizan los eslabones de nombre y extensión ---
+
+from app.services.validaciones_subida import CADENA_DE_PLANTILLA, SolicitudDeArchivo, validar_plantilla  # noqa: E402
+
+
+def test_la_cadena_de_plantilla_son_solo_nombre_y_extension():
+    assert [type(e) for e in CADENA_DE_PLANTILLA] == [ValidarNombre, ValidarExtension]
+
+
+async def test_plantilla_valida_deja_nombre_y_extension():
+    solicitud = SolicitudDeArchivo(archivo=_archivo(r"C:\docs\Formato Acta.DOCX"))
+    await validar_plantilla(solicitud)
+    assert (solicitud.nombre, solicitud.extension) == ("Formato Acta.DOCX", "docx")
+
+
+async def test_plantilla_sin_nombre_es_400_y_extension_mala_es_415():
+    with pytest.raises(HTTPException) as sin_nombre:
+        await validar_plantilla(SolicitudDeArchivo(archivo=_archivo(None)))
+    assert sin_nombre.value.status_code == 400
+    with pytest.raises(HTTPException) as mala:
+        await validar_plantilla(SolicitudDeArchivo(archivo=_archivo("virus.exe")))
+    assert mala.value.status_code == 415
+
+
+async def test_la_solicitud_de_subida_es_una_solicitud_de_archivo(escenario):
+    """Los eslabones de nombre y extensión aceptan las dos porque la de subida hereda de la de archivo."""
+    async with async_session() as db:
+        assert isinstance(await _solicitud(db, escenario, escenario.a), SolicitudDeArchivo)

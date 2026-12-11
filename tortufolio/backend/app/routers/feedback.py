@@ -7,10 +7,10 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.dependencias import get_current_user, require_role
 from app.core.enums import RolUsuario
 from app.models.feedback import Feedback
 from app.models.user import User
-from app.routers.auth import get_current_user, require_role
 from app.schemas.feedback import FeedbackCreate, FeedbackDetalle, FeedbackRead
 
 router = APIRouter(prefix="/feedback", tags=["Feedback"])

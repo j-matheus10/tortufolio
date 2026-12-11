@@ -17,6 +17,7 @@ Reglas de este módulo (decididas con el usuario):
 """
 import logging
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
 from uuid import UUID
@@ -103,19 +104,38 @@ def _una_linea(texto: str) -> str:
     return " ".join(texto.split())
 
 
-def _redactar(evento: Evento) -> tuple[str, str]:
-    """Devuelve (asunto, frase principal) según el tipo de evento."""
+def _redactar_documento_nuevo(evento: Evento) -> tuple[str, str]:
     proyecto, actor = evento.project_nombre, evento.actor_nombre
-    if evento.tipo == TipoEvento.DOCUMENTO_NUEVO:
-        return (f"Nuevo documento en «{proyecto}»",
-                f"{actor} subió el documento «{evento.documento}» al proyecto «{proyecto}».")
-    if evento.tipo == TipoEvento.DOCUMENTO_VERSION:
-        return (f"Nueva versión de «{evento.documento}» en «{proyecto}»",
-                f"{actor} subió la versión {evento.version} del documento «{evento.documento}» "
-                f"en el proyecto «{proyecto}».")
+    return (f"Nuevo documento en «{proyecto}»",
+            f"{actor} subió el documento «{evento.documento}» al proyecto «{proyecto}».")
+
+
+def _redactar_documento_version(evento: Evento) -> tuple[str, str]:
+    proyecto, actor = evento.project_nombre, evento.actor_nombre
+    return (f"Nueva versión de «{evento.documento}» en «{proyecto}»",
+            f"{actor} subió la versión {evento.version} del documento «{evento.documento}» "
+            f"en el proyecto «{proyecto}».")
+
+
+def _redactar_estado_documentacion(evento: Evento) -> tuple[str, str]:
+    proyecto, actor = evento.project_nombre, evento.actor_nombre
     estado = _ESTADOS.get(evento.estado or "", evento.estado or "")
     return (f"Documentación de «{proyecto}»: {estado}",
             f"{actor} cambió el estado de la documentación del proyecto «{proyecto}» a: {estado}.")
+
+
+# Cómo se redacta el correo de cada tipo de evento. Para agregar un tipo nuevo se escribe su función y se
+# agrega aquí una línea: no hay que editar ninguna función existente (principio abierto/cerrado).
+_REDACTORES: dict[TipoEvento, Callable[[Evento], tuple[str, str]]] = {
+    TipoEvento.DOCUMENTO_NUEVO: _redactar_documento_nuevo,
+    TipoEvento.DOCUMENTO_VERSION: _redactar_documento_version,
+    TipoEvento.ESTADO_DOCUMENTACION: _redactar_estado_documentacion,
+}
+
+
+def _redactar(evento: Evento) -> tuple[str, str]:
+    """Devuelve (asunto, frase principal) según el tipo de evento."""
+    return _REDACTORES[evento.tipo](evento)
 
 
 class AvisoPorCorreo(Observador):

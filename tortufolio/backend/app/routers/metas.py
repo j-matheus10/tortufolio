@@ -7,15 +7,15 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.dependencias import GESTORES, get_current_user, require_role
 from app.core.enums import EstadoProyecto
 from app.models.meta import Meta
 from app.models.project import Project
 from app.models.user import User
-from app.routers.auth import get_current_user, require_role
-from app.routers.proyectos import GESTORES, get_visible_project
 from app.schemas.meta import ChecklistRead, MetaCreate, MetaRead, MetaUpdate
 from app.services import auditoria
 from app.services.metas import porcentaje
+from app.services.permisos import get_visible_project
 
 # Dos routers (como en documentos): crear y listar cuelgan del proyecto; el resto actúa sobre una meta por su id.
 router_proyecto = APIRouter(prefix="/proyectos/{project_id}/metas", tags=["Metas"])

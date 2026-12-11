@@ -13,16 +13,15 @@ from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 
 from app.core.database import get_db
+from app.core.dependencias import GESTORES, get_current_user, politica_actual, require_role
 from app.core.enums import EstadoProyecto
 from app.models.document import Document
 from app.models.project import Project
 from app.models.user import User
-from app.routers.auth import get_current_user, politica_actual, require_role
-from app.routers.proyectos import GESTORES, get_visible_project
 from app.schemas.document import DocumentRead
 from app.services import auditoria, storage
 from app.services.eventos import Evento, TipoEvento, bus
-from app.services.permisos import PoliticaAcceso, politica_para
+from app.services.permisos import PoliticaAcceso, get_visible_project, politica_para
 from app.services.validaciones_subida import SolicitudDeSubida, validar_subida, verificar_cupo
 
 # Dos routers en este archivo:

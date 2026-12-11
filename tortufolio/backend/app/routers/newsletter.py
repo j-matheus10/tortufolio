@@ -7,11 +7,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
-from app.core.enums import RolUsuario
+from app.core.dependencias import GESTORES, require_role
+from app.core.enums import EstadoDestinatario, RolUsuario
 from app.models.newsletter import Newsletter, NewsletterDestinatario
 from app.models.user import User
-from app.routers.auth import require_role
-from app.routers.proyectos import GESTORES
 from app.schemas.newsletter import (DestinatarioPrevio, DestinatarioResultado, NewsletterCreate,
                                     NewsletterDetalle, NewsletterResumen)
 from app.services import newsletter as envios
@@ -34,10 +33,10 @@ def _resumen(envio: Newsletter, conteo: dict[str, int]) -> dict:
         "id": envio.id, "asunto": envio.asunto, "incluir_dit": envio.incluir_dit,
         "enviado_por": envio.enviado_por, "created_at": envio.created_at,
         "total": sum(conteo.values()),
-        "enviados": conteo.get("enviado", 0),
-        "fallidos": conteo.get("fallido", 0),
-        "pendientes": conteo.get("pendiente", 0),
-        "en_curso": envio.id in envios.en_curso,
+        "enviados": conteo.get(EstadoDestinatario.enviado.value, 0),
+        "fallidos": conteo.get(EstadoDestinatario.fallido.value, 0),
+        "pendientes": conteo.get(EstadoDestinatario.pendiente.value, 0),
+        "en_curso": envios.esta_en_curso(envio.id),
     }
 
 
@@ -98,7 +97,7 @@ async def enviar_newsletter(
     db.add_all(NewsletterDestinatario(newsletter_id=envio.id, user_id=u.id, email=u.email) for u in usuarios)
     await db.commit()                                            # primero se guarda, después se envía
 
-    envios.en_curso.add(envio.id)
+    envios.marcar_en_curso(envio.id)
     tareas.add_task(envios.despachar, envio.id)
     return await _detalle(db, envio.id)
 
@@ -139,11 +138,11 @@ async def reintentar(
     """Reenvía solo a quienes quedaron fallidos o pendientes."""
     detalle = await _detalle(db, newsletter_id)                  # 404 si no existe
     # Entre este 'if' y el 'add' no hay ningún await: dos clics seguidos no pueden pasar ambos.
-    if newsletter_id in envios.en_curso:
+    if envios.esta_en_curso(newsletter_id):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El envío sigue en curso")
     if detalle.enviados == detalle.total:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Ya se envió a todos")
-    envios.en_curso.add(newsletter_id)
+    envios.marcar_en_curso(newsletter_id)
     tareas.add_task(envios.despachar, newsletter_id)
     detalle.en_curso = True
     return detalle

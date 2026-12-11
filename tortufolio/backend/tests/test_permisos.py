@@ -11,7 +11,7 @@ from sqlalchemy import select
 from app.core.database import async_session
 from app.core.enums import RolUsuario
 from app.models import Project, User
-from app.routers.auth import politica_actual
+from app.core.dependencias import politica_actual
 from app.services.permisos import (
     PoliticaDIT,
     PoliticaGestion,
