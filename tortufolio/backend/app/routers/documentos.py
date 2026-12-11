@@ -23,8 +23,7 @@ from app.schemas.document import DocumentRead
 from app.services import auditoria, storage
 from app.services.eventos import Evento, TipoEvento, bus
 from app.services.permisos import PoliticaAcceso, politica_para
-
-MAX_ARCHIVOS = 15   # RS-09: máximo de archivos activos por proyecto (cada versión cuenta como un archivo)
+from app.services.validaciones_subida import SolicitudDeSubida, validar_subida, verificar_cupo
 
 # Dos routers en este archivo:
 #  - router_proyecto: lo que depende de UN proyecto (subir, listar, descarga masiva)
@@ -60,37 +59,6 @@ async def _get_visible_document(db: AsyncSession, doc_id: UUID, user: User) -> t
     return doc, project
 
 
-async def _verificar_puede_subir(db: AsyncSession, project: Project, user: User) -> None:
-    """Reglas para subir un archivo nuevo o una versión: rol, participación y estado del proyecto."""
-    # La política del rol decide si puede subir (el investigador retirado sigue VIENDO el proyecto, pero ya no sube).
-    if not await politica_para(user.rol).puede_subir(db, project, user):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Ya no participas en este proyecto: solo puedes ver y descargar sus documentos",
-        )
-    if project.archivado_en is not None:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El proyecto está archivado")
-    if project.status == EstadoProyecto.cerrado:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El proyecto está cerrado")
-
-
-async def _verificar_cupo(db: AsyncSession, project: Project) -> None:
-    """Bloquea la fila del proyecto y comprueba que haya cupo (RS-09). Lo usan subir y desarchivar."""
-    # Bloquea la fila del proyecto hasta el commit: dos operaciones simultáneas no pueden leer
-    # "14 archivos" a la vez y dejar 16. La segunda espera a que la primera termine.
-    await db.execute(select(Project.id).where(Project.id == project.id).with_for_update())
-    activos = (await db.execute(
-        select(func.count()).select_from(Document).where(
-            Document.project_id == project.id, Document.archivado_en.is_(None)
-        )
-    )).scalar_one()
-    if activos >= MAX_ARCHIVOS:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail=f"El proyecto ya tiene {MAX_ARCHIVOS} archivos. Archiva alguno para continuar",
-        )
-
-
 async def _guardar_documento(
     db: AsyncSession,
     project: Project,
@@ -100,14 +68,11 @@ async def _guardar_documento(
 ) -> Document:
     """Valida, guarda el archivo en disco y crea la fila. version_group_id=None crea un documento nuevo
     (versión 1); con un grupo existente crea la versión siguiente de ese documento."""
-    nombre = storage.sanitize_filename(upload.filename)
-    if not nombre:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="El archivo no tiene nombre")
-    ext = storage.validar_extension(nombre)               # 415 si no es .pdf/.docx/.xlsx/.pptx/.jpg
-
-    # Bloquea la fila del proyecto hasta el commit. Sin esto, dos subidas simultáneas podrían leer
-    # "14 archivos" a la vez, pasar ambas el límite y dejar 16. Con el bloqueo, la segunda espera.
-    await _verificar_cupo(db, project)
+    # La cadena de validaciones (services/validaciones_subida.py): permiso, proyecto activo, nombre,
+    # extensión y cupo. Si alguna falla, lanza su error y de aquí no pasa. Deja listos nombre y extensión.
+    solicitud = SolicitudDeSubida(db=db, proyecto=project, usuario=user, archivo=upload)
+    await validar_subida(solicitud)
+    nombre, ext = solicitud.nombre, solicitud.extension
 
     if version_group_id is None:
         grupo, version = uuid4(), 1
@@ -189,7 +154,6 @@ async def subir_documento(
     """Sube un documento nuevo (versión 1). Medio y bajo en cualquier proyecto activo;
     el investigador solo en proyectos donde participa actualmente."""
     project = await get_visible_project(db, project_id, current_user)
-    await _verificar_puede_subir(db, project, current_user)
     doc = await _guardar_documento(db, project, current_user, archivo, None)
     # Ya está guardado (commit hecho): se anuncia el hecho y los suscriptores deciden qué hacer con él.
     tareas.add_task(bus.publicar, Evento.de(TipoEvento.DOCUMENTO_NUEVO, project, current_user, documento=doc.filename))
@@ -344,7 +308,6 @@ async def subir_version(
     doc, project = await _get_visible_document(db, doc_id, current_user)
     if doc.archivado_en is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El documento está archivado")
-    await _verificar_puede_subir(db, project, current_user)
     nueva = await _guardar_documento(db, project, current_user, archivo, doc.version_group_id)
     tareas.add_task(
         bus.publicar,
@@ -387,7 +350,7 @@ async def desarchivar_documento(
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El proyecto está archivado")
     if project.status == EstadoProyecto.cerrado:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El proyecto está cerrado")
-    await _verificar_cupo(db, project)           # recuperar un archivo también ocupa un lugar de los 15
+    await verificar_cupo(db, project)            # recuperar un archivo también ocupa un lugar de los 15
 
     doc.archivado_en = None
     doc.updated_by = str(current_user.id)
