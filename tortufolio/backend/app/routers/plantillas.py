@@ -12,10 +12,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.models.plantilla import Plantilla
 from app.models.user import User
-from app.routers.auth import get_current_user, require_role
+from app.routers.auth import get_current_user, politica_actual, require_role
 from app.routers.proyectos import GESTORES
 from app.schemas.plantilla import PlantillaRead
 from app.services import auditoria, storage
+from app.services.permisos import PoliticaAcceso
 
 router = APIRouter(prefix="/plantillas", tags=["Plantillas"])
 
@@ -108,10 +109,11 @@ async def descargar_plantilla(
     plantilla_id: UUID,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    politica: PoliticaAcceso = Depends(politica_actual),
 ):
     plantilla = await _plantilla_o_404(db, plantilla_id)
-    # Para el investigador una plantilla archivada "no existe". TI y DIT sí pueden revisarla.
-    if plantilla.archivado_en is not None and current_user.rol not in GESTORES:
+    # Para quien su política no permite ver archivados (el investigador) una plantilla archivada "no existe".
+    if plantilla.archivado_en is not None and not politica.ve_archivados():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Plantilla no encontrada")
     ruta = storage.ruta_absoluta(plantilla.file_path)
     if not ruta.is_file():                    # la fila existe pero el archivo ya no está en disco

@@ -13,16 +13,16 @@ from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 
 from app.core.database import get_db
-from app.core.enums import EstadoProyecto, RolUsuario
+from app.core.enums import EstadoProyecto
 from app.models.document import Document
 from app.models.project import Project
-from app.models.project_member import ProjectMember
 from app.models.user import User
-from app.routers.auth import get_current_user, require_role
+from app.routers.auth import get_current_user, politica_actual, require_role
 from app.routers.proyectos import GESTORES, get_visible_project
 from app.schemas.document import DocumentRead
 from app.services import auditoria, storage
 from app.services.eventos import Evento, TipoEvento, bus
+from app.services.permisos import PoliticaAcceso, politica_para
 
 MAX_ARCHIVOS = 15   # RS-09: máximo de archivos activos por proyecto (cada versión cuenta como un archivo)
 
@@ -54,28 +54,20 @@ async def _get_visible_document(db: AsyncSession, doc_id: UUID, user: User) -> t
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Documento no encontrado")
     # Reutiliza la regla de proyectos: si no ve el proyecto, no ve sus documentos.
     project = await get_visible_project(db, doc.project_id, user)
-    # El investigador no ve documentos archivados; la DIT y TI sí (para poder revisarlos).
-    if doc.archivado_en is not None and user.rol == RolUsuario.alto:
+    # Los archivados solo los ve quien la política del rol lo permite (la DIT y TI sí, para revisarlos).
+    if doc.archivado_en is not None and not politica_para(user.rol).ve_archivados():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Documento no encontrado")
     return doc, project
 
 
 async def _verificar_puede_subir(db: AsyncSession, project: Project, user: User) -> None:
     """Reglas para subir un archivo nuevo o una versión: rol, participación y estado del proyecto."""
-    if user.rol == RolUsuario.alto:
-        # El investigador retirado sigue VIENDO el proyecto, pero ya no sube nada.
-        activo = await db.execute(
-            select(ProjectMember).where(
-                ProjectMember.project_id == project.id,
-                ProjectMember.user_id == user.id,
-                ProjectMember.retirado_en.is_(None),
-            )
+    # La política del rol decide si puede subir (el investigador retirado sigue VIENDO el proyecto, pero ya no sube).
+    if not await politica_para(user.rol).puede_subir(db, project, user):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Ya no participas en este proyecto: solo puedes ver y descargar sus documentos",
         )
-        if activo.scalar_one_or_none() is None:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Ya no participas en este proyecto: solo puedes ver y descargar sus documentos",
-            )
     if project.archivado_en is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El proyecto está archivado")
     if project.status == EstadoProyecto.cerrado:
@@ -324,6 +316,7 @@ async def listar_versiones(
     doc_id: UUID,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    politica: PoliticaAcceso = Depends(politica_actual),
 ):
     """Historial completo del documento: todas sus versiones, de la más nueva a la más antigua.
     El investigador no ve las archivadas."""
@@ -334,7 +327,7 @@ async def listar_versiones(
         .where(Document.version_group_id == doc.version_group_id)
         .order_by(Document.version.desc())
     )
-    if current_user.rol == RolUsuario.alto:
+    if not politica.ve_archivados():
         stmt = stmt.where(Document.archivado_en.is_(None))
     return (await db.execute(stmt)).scalars().all()
 

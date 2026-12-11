@@ -7,12 +7,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
-from app.core.enums import RolUsuario
 from app.models.project_member import ProjectMember
 from app.models.user import User
-from app.routers.auth import get_current_user, require_role
+from app.routers.auth import get_current_user, politica_actual, require_role
 from app.routers.proyectos import GESTORES, get_visible_project
 from app.schemas.project_member import MemberAdd, MemberRead
+from app.services.permisos import PoliticaAcceso
 
 # {project_id} está en el prefijo: todas las rutas lo reciben como parámetro
 router = APIRouter(prefix="/proyectos/{project_id}/miembros", tags=["Miembros"])
@@ -76,6 +76,7 @@ async def listar_miembros(
     project_id: UUID,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    politica: PoliticaAcceso = Depends(politica_actual),
 ):
     """Lista los miembros del proyecto. Medio y bajo ven todos; el investigador solo ve a los activos."""
     project = await get_visible_project(db, project_id, current_user)   # alto sin acceso: 404
@@ -86,7 +87,7 @@ async def listar_miembros(
         .where(ProjectMember.project_id == project.id)
         .order_by(ProjectMember.created_at)
     )
-    if current_user.rol == RolUsuario.alto:
+    if not politica.ve_miembros_retirados():
         stmt = stmt.where(ProjectMember.retirado_en.is_(None))           # no se muestran los retirados
     result = await db.execute(stmt)
     return result.scalars().all()

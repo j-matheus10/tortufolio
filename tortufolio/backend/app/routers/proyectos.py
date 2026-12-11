@@ -8,12 +8,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.core.enums import RolUsuario
 from app.models.project import Project
-from app.models.project_member import ProjectMember
 from app.models.user import User
-from app.routers.auth import get_current_user, require_role
+from app.routers.auth import get_current_user, politica_actual, require_role
 from app.schemas.project import EstadoDocumentacionUpdate, ProjectCreate, ProjectRead, ProjectUpdate
 from app.services import auditoria
 from app.services.eventos import Evento, TipoEvento, bus
+from app.services.permisos import PoliticaAcceso, politica_para
 
 router = APIRouter(prefix="/proyectos", tags=["Proyectos"])   # todas las rutas empiezan con /proyectos
 
@@ -23,15 +23,11 @@ GESTORES = (RolUsuario.medio, RolUsuario.bajo)   # roles que pueden crear, edita
 # --- Función auxiliar: busca un proyecto aplicando la regla de visibilidad ---
 
 async def get_visible_project(db: AsyncSession, project_id: UUID, user: User) -> Project:
-    stmt = select(Project).where(Project.id == project_id)
-    if user.rol == RolUsuario.alto:
-        # El investigador solo ve proyectos NO archivados donde tiene una fila en project_members
-        # (retirado o no: "participa o participó"). El join descarta todo lo demás.
-        stmt = (
-            stmt.where(Project.archivado_en.is_(None))
-            .join(ProjectMember, ProjectMember.project_id == Project.id)
-            .where(ProjectMember.user_id == user.id)
-        )
+    politica = politica_para(user.rol)
+    # La política del rol restringe los proyectos visibles (el investigador: solo donde participa o participó)...
+    stmt = politica.filtrar_proyectos(select(Project).where(Project.id == project_id), user)
+    if not politica.ve_archivados():              # ...y decide si los archivados cuentan como visibles
+        stmt = stmt.where(Project.archivado_en.is_(None))
     result = await db.execute(stmt)
     project = result.scalar_one_or_none()
     if project is None:
@@ -71,13 +67,11 @@ async def crear_proyecto(
 async def listar_proyectos(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),          # cualquier rol logueado
+    politica: PoliticaAcceso = Depends(politica_actual),
 ):
-    """Lista proyectos no archivados. 'alto' solo ve aquellos donde participa o participó."""
+    """Lista proyectos no archivados. El investigador solo ve aquellos donde participa o participó."""
     stmt = select(Project).where(Project.archivado_en.is_(None)).order_by(Project.created_at.desc())
-    if current_user.rol == RolUsuario.alto:
-        stmt = stmt.join(ProjectMember, ProjectMember.project_id == Project.id).where(
-            ProjectMember.user_id == current_user.id
-        )
+    stmt = politica.filtrar_proyectos(stmt, current_user)
     result = await db.execute(stmt)
     return result.scalars().all()
 

@@ -12,6 +12,7 @@ from app.core.security import hash_password, verify_password, create_access_toke
 from app.core.enums import RolUsuario
 from app.models.user import User
 from app.schemas.user import UserRegister, UserRead, UserSelfUpdate, PasswordChange, Token
+from app.services.permisos import PoliticaAcceso, politica_para
 from app.services.usuario_factory import fabrica_para
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
@@ -54,6 +55,13 @@ async def get_current_user(
         raise credentials_exception
 
     return user
+
+
+def politica_actual(current_user: User = Depends(get_current_user)) -> PoliticaAcceso:
+    """Dependencia que entrega la política de acceso del rol del usuario logueado (patrón Strategy).
+    Uso: politica: PoliticaAcceso = Depends(politica_actual)
+    El endpoint pregunta (politica.ve_archivados()) sin mirar el rol."""
+    return politica_para(current_user.rol)
 
 
 def require_role(*allowed_roles: RolUsuario):

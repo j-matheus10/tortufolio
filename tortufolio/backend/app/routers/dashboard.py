@@ -8,16 +8,16 @@ from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.enums import EstadoDocumentacion, EstadoProyecto, RolUsuario
+from app.core.enums import EstadoDocumentacion, EstadoProyecto
 from app.models.auditoria import AuditoriaLog
 from app.models.project import Project
-from app.models.project_member import ProjectMember
 from app.models.user import User
-from app.routers.auth import get_current_user
+from app.routers.auth import get_current_user, politica_actual
 from app.routers.proyectos import get_visible_project
 from app.schemas.auditoria import AuditoriaRead
 from app.schemas.dashboard import LineaDeTiempo, ProyectoLinea, TotalesLinea
 from app.services.metas import avance_por_proyecto
+from app.services.permisos import PoliticaAcceso
 
 router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
 
@@ -70,6 +70,7 @@ async def linea_de_tiempo(
     hasta: date | None = Query(default=None, description="Proyectos cuyo período empiece este día o antes"),
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),          # cualquier rol logueado
+    politica: PoliticaAcceso = Depends(politica_actual),
 ):
     """Proyectos no archivados agrupados en pasado, actual y futuro."""
     if desde and hasta and hasta < desde:
@@ -79,11 +80,8 @@ async def linea_de_tiempo(
     hoy = hoy_chile()          # se calcula UNA vez: toda la respuesta usa el mismo "hoy"
 
     stmt = select(Project).where(Project.archivado_en.is_(None))      # los archivados nunca aparecen
-    if current_user.rol == RolUsuario.alto:
-        # Misma regla que GET /proyectos: sus proyectos, esté activo o retirado en ellos.
-        stmt = stmt.join(ProjectMember, ProjectMember.project_id == Project.id).where(
-            ProjectMember.user_id == current_user.id
-        )
+    # Misma regla que GET /proyectos: la política del rol (el investigador: sus proyectos, esté activo o retirado).
+    stmt = politica.filtrar_proyectos(stmt, current_user)
     if estado:
         stmt = stmt.where(Project.status == estado)
     if estado_documentacion:
