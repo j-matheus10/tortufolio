@@ -7,6 +7,7 @@ Qué hace, en orden:
   4. Entrega herramientas listas: cliente HTTP, fábrica de usuarios con token y un proyecto de ejemplo.
 """
 import os
+import smtplib
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -109,6 +110,30 @@ def almacenamiento(tmp_path, monkeypatch):
 
     monkeypatch.setattr(settings, "STORAGE_DIR", str(tmp_path))   # monkeypatch deshace el cambio al terminar el test
     return tmp_path
+
+
+@pytest.fixture(autouse=True)
+def avisos(monkeypatch):
+    """Buzón en memoria de los avisos automáticos (Observer, services/eventos.py).
+    Es automático para TODOS los tests: ninguno intenta conectarse a un servidor de correo cuando sube un
+    documento o cambia un estado. Los tests de test_eventos.py leen este buzón. Las direcciones que se
+    pongan en avisos.fallan lanzan un error al "enviar". (correo.enviar real se prueba en test_newsletter.py:
+    aquí solo se reemplaza el 'correo' que ve eventos.py, no el módulo.)"""
+    from app.services import eventos
+
+    class Buzon(list):
+        fallan: set = set()
+
+    caja = Buzon()
+    caja.fallan = set()
+
+    def enviar(destinatario, asunto, cuerpo):
+        if destinatario in caja.fallan:
+            raise smtplib.SMTPRecipientsRefused({destinatario: (550, b"no existe")})
+        caja.append((destinatario, asunto, cuerpo))
+
+    monkeypatch.setattr(eventos, "correo", SimpleNamespace(enviar=enviar))
+    return caja
 
 
 # --- 4. Herramientas para los tests ---

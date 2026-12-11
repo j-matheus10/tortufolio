@@ -11,6 +11,7 @@ from app.core.security import hash_password
 from app.models.user import User
 from app.routers.auth import require_role
 from app.schemas.user import ClaveTemporal, UserCreate, UserRead, UserUpdate
+from app.services.usuario_factory import fabrica_para
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 
@@ -45,12 +46,12 @@ async def crear_usuario(
     if result.scalar_one_or_none() is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Ya existe un usuario con este email")
 
-    user = User(
+    # fabrica_para elige la fábrica según el rol pedido; updated_by deja constancia de quién creó la cuenta.
+    user = fabrica_para(data.rol).crear(
         email=data.email,
-        hashed_password=hash_password(data.password),
+        password=data.password,
         full_name=data.full_name,
         facultad=data.facultad,
-        rol=data.rol,
         updated_by=str(current_user.id),
     )
     db.add(user)

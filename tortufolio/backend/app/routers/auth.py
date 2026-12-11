@@ -12,6 +12,7 @@ from app.core.security import hash_password, verify_password, create_access_toke
 from app.core.enums import RolUsuario
 from app.models.user import User
 from app.schemas.user import UserRegister, UserRead, UserSelfUpdate, PasswordChange, Token
+from app.services.usuario_factory import fabrica_para
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
@@ -89,12 +90,12 @@ async def register(user_data: UserRegister, db: AsyncSession = Depends(get_db)):
             detail="Ya existe un usuario con este email",
         )
 
-    new_user = User(
+    # El rol se fija aquí, en el servidor: el cliente no lo elige. La fábrica arma el User completo.
+    new_user = fabrica_para(RolUsuario.alto).crear(
         email=user_data.email,
-        hashed_password=hash_password(user_data.password),
+        password=user_data.password,
         full_name=user_data.full_name,
         facultad=user_data.facultad,
-        rol=RolUsuario.alto,                 # fijo en el servidor, no viene del cliente
     )
 
     db.add(new_user)

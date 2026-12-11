@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,6 +13,7 @@ from app.models.user import User
 from app.routers.auth import get_current_user, require_role
 from app.schemas.project import EstadoDocumentacionUpdate, ProjectCreate, ProjectRead, ProjectUpdate
 from app.services import auditoria
+from app.services.eventos import Evento, TipoEvento, bus
 
 router = APIRouter(prefix="/proyectos", tags=["Proyectos"])   # todas las rutas empiezan con /proyectos
 
@@ -139,6 +140,7 @@ async def editar_proyecto(
 async def cambiar_estado_documentacion(
     project_id: UUID,
     data: EstadoDocumentacionUpdate,
+    tareas: BackgroundTasks,                                  # FastAPI las ejecuta tras responder
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_role(*GESTORES)),    # el investigador lo ve, pero no lo cambia
 ):
@@ -157,6 +159,11 @@ async def cambiar_estado_documentacion(
     auditoria.registrar(db, current_user, auditoria.PROYECTO_ESTADO_DOC, "proyecto", project.id, project.id, cambios)
     await db.commit()
     await db.refresh(project)
+    # Hubo un cambio real (si el estado era el mismo, ya se respondió arriba): se anuncia a los suscriptores.
+    tareas.add_task(
+        bus.publicar,
+        Evento.de(TipoEvento.ESTADO_DOCUMENTACION, project, current_user, estado=data.estado.value),
+    )
     return project
 
 

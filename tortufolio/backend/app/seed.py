@@ -13,9 +13,9 @@ import sys
 from sqlalchemy import select
 
 from app.core.database import async_session      # fábrica de sesiones que ya usa la API
-from app.core.enums import Facultad, RolUsuario
-from app.core.security import hash_password
+from app.core.enums import RolUsuario
 from app.models import User                      # al importar app.models se registran todos los modelos
+from app.services.usuario_factory import fabrica_para
 
 
 async def crear_ti_inicial() -> None:
@@ -44,12 +44,11 @@ async def crear_ti_inicial() -> None:
             print(f"El correo {email} ya está registrado con otro rol. Usa otro valor en TI_EMAIL.")
             sys.exit(1)
 
-        db.add(User(
+        # La fábrica de TI fija el rol y deja la facultad en Ingeniería (según lo acordado).
+        db.add(fabrica_para(RolUsuario.bajo).crear(
             email=email,
-            hashed_password=hash_password(password),   # se guarda el hash, nunca el texto plano
+            password=password,
             full_name=nombre,
-            facultad=Facultad.ingenieria,              # fija, según lo acordado
-            rol=RolUsuario.bajo,
             updated_by="seed",                         # marca de que lo creó este script
         ))
         await db.commit()

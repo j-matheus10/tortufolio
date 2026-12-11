@@ -4,7 +4,7 @@ import zipfile
 from datetime import date, datetime, time, timedelta, timezone
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
 from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -22,6 +22,7 @@ from app.routers.auth import get_current_user, require_role
 from app.routers.proyectos import GESTORES, get_visible_project
 from app.schemas.document import DocumentRead
 from app.services import auditoria, storage
+from app.services.eventos import Evento, TipoEvento, bus
 
 MAX_ARCHIVOS = 15   # RS-09: máximo de archivos activos por proyecto (cada versión cuenta como un archivo)
 
@@ -188,6 +189,7 @@ def _abrir_archivo(doc: Document) -> str:
 @router_proyecto.post("", response_model=DocumentRead, status_code=status.HTTP_201_CREATED)
 async def subir_documento(
     project_id: UUID,
+    tareas: BackgroundTasks,                            # FastAPI las ejecuta tras responder
     archivo: UploadFile = File(...),                    # multipart/form-data con el campo "archivo"
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
@@ -196,7 +198,10 @@ async def subir_documento(
     el investigador solo en proyectos donde participa actualmente."""
     project = await get_visible_project(db, project_id, current_user)
     await _verificar_puede_subir(db, project, current_user)
-    return await _guardar_documento(db, project, current_user, archivo, None)
+    doc = await _guardar_documento(db, project, current_user, archivo, None)
+    # Ya está guardado (commit hecho): se anuncia el hecho y los suscriptores deciden qué hacer con él.
+    tareas.add_task(bus.publicar, Evento.de(TipoEvento.DOCUMENTO_NUEVO, project, current_user, documento=doc.filename))
+    return doc
 
 
 @router_proyecto.get("", response_model=list[DocumentRead])
@@ -337,6 +342,7 @@ async def listar_versiones(
 @router.post("/{doc_id}/versiones", response_model=DocumentRead, status_code=status.HTTP_201_CREATED)
 async def subir_version(
     doc_id: UUID,
+    tareas: BackgroundTasks,
     archivo: UploadFile = File(...),
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
@@ -346,7 +352,12 @@ async def subir_version(
     if doc.archivado_en is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El documento está archivado")
     await _verificar_puede_subir(db, project, current_user)
-    return await _guardar_documento(db, project, current_user, archivo, doc.version_group_id)
+    nueva = await _guardar_documento(db, project, current_user, archivo, doc.version_group_id)
+    tareas.add_task(
+        bus.publicar,
+        Evento.de(TipoEvento.DOCUMENTO_VERSION, project, current_user, documento=nueva.filename, version=nueva.version),
+    )
+    return nueva
 
 
 @router.post("/{doc_id}/archivar", response_model=DocumentRead)

@@ -13,6 +13,7 @@ from app.routers.plantillas import router as plantillas_router
 from app.routers.newsletter import router as newsletter_router
 from app.routers.feedback import router as feedback_router
 from app.routers.documentos import router as documentos_router, router_proyecto as documentos_proyecto_router
+from app.services.eventos import registrar_observadores
 
 
 app = FastAPI(
@@ -33,6 +34,8 @@ app.include_router(metas_router)
 app.include_router(plantillas_router)
 app.include_router(newsletter_router)
 app.include_router(feedback_router)
+
+registrar_observadores()   # Observer: suscribe los avisos por correo a los eventos de proyectos y documentos
 
 @app.get("/")
 async def root():
