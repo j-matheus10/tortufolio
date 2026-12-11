@@ -11,6 +11,7 @@ from app.core.security import hash_password
 from app.models.user import User
 from app.routers.auth import require_role
 from app.schemas.user import ClaveTemporal, UserCreate, UserRead, UserUpdate
+from app.services.cuentas import MENSAJE_EMAIL_REPETIDO, guardar_usuario_nuevo
 from app.services.usuario_factory import fabrica_para
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
@@ -44,7 +45,7 @@ async def crear_usuario(
     """Crea una cuenta con el rol indicado (medio, bajo o alto)."""
     result = await db.execute(select(User).where(User.email == data.email))
     if result.scalar_one_or_none() is not None:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Ya existe un usuario con este email")
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=MENSAJE_EMAIL_REPETIDO)
 
     # fabrica_para elige la fábrica según el rol pedido; updated_by deja constancia de quién creó la cuenta.
     user = fabrica_para(data.rol).crear(
@@ -54,10 +55,7 @@ async def crear_usuario(
         facultad=data.facultad,
         updated_by=str(current_user.id),
     )
-    db.add(user)
-    await db.commit()
-    await db.refresh(user)
-    return user
+    return await guardar_usuario_nuevo(db, user)
 
 
 @router.get("", response_model=list[UserRead])

@@ -12,6 +12,7 @@ from app.core.security import hash_password, verify_password, create_access_toke
 from app.core.enums import RolUsuario
 from app.models.user import User
 from app.schemas.user import UserRegister, UserRead, UserSelfUpdate, PasswordChange, Token
+from app.services.cuentas import MENSAJE_EMAIL_REPETIDO, guardar_usuario_nuevo
 from app.services.permisos import PoliticaAcceso, politica_para
 from app.services.usuario_factory import fabrica_para
 
@@ -95,7 +96,7 @@ async def register(user_data: UserRegister, db: AsyncSession = Depends(get_db)):
     if result.scalar_one_or_none() is not None:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Ya existe un usuario con este email",
+            detail=MENSAJE_EMAIL_REPETIDO,
         )
 
     # El rol se fija aquí, en el servidor: el cliente no lo elige. La fábrica arma el User completo.
@@ -106,11 +107,8 @@ async def register(user_data: UserRegister, db: AsyncSession = Depends(get_db)):
         facultad=user_data.facultad,
     )
 
-    db.add(new_user)
-    await db.commit()
-    await db.refresh(new_user)
-
-    return new_user
+    # Guarda y, si otra petición simultánea registró el mismo email justo antes, responde el mismo 409.
+    return await guardar_usuario_nuevo(db, new_user)
 
 
 @router.post("/login", response_model=Token)
