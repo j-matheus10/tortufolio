@@ -3,7 +3,7 @@
 Sistema web para que la Dirección de Innovación y Transferencia (DIT) de la Universidad Alberto Hurtado gestione su portafolio de proyectos, la documentación de cada uno y la comunicación con los investigadores.
 
 Proyecto de la asignatura Ingeniería de Software.
-Equipo: Jesús Matheus, Octavio Marchant y Martín Jofré.
+Autor: Jesús Matheus.
 
 ## Funciones por rol
 
