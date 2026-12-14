@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1794" viewBox="0 0 1200 1794" font-family="Liberation Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1200" height="1794" fill="#fff"/>
+<text x="600.0" y="34" font-size="21" text-anchor="middle" fill="#222831" font-weight="bold">TortuFolio — Diagrama de flujo: subida de un documento</text>
+<text x="600.0" y="56" font-size="13" text-anchor="middle" fill="#555">Una versión nueva sigue el mismo flujo (antes revisa que el documento exista y no esté archivado)</text>
+<rect x="300.0" y="80" width="260" height="40" rx="22" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="105" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">Inicio</text>
+<polyline points="430,120 430,154" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,154 425.0,143.0 435.0,143.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="245.0" y="154" width="370" height="40" rx="4" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="179" font-size="13" text-anchor="middle" fill="#222831">Elegir un archivo y enviarlo</text>
+<polyline points="430,194 430,228" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,228 425.0,217.0 435.0,217.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,228 585.0,261.0 430,294 275.0,261.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="266.0" font-size="13" text-anchor="middle" fill="#222831">¿Sesión válida?</text>
+<polyline points="585,261.0 740,261.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,261.0 729.0,266.0 729.0,256.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="254.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="740.0" y="241.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="266.0" font-size="13" text-anchor="middle" fill="#222831">401: sesión inválida o expirada</text>
+<polyline points="430,294 430,328" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,328 425.0,317.0 435.0,317.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="312" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<polygon points="430,328 585.0,374.0 430,420 275.0,374.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="370.0" font-size="13" text-anchor="middle" fill="#222831">¿Proyecto visible</text>
+<text x="430" y="388.0" font-size="13" text-anchor="middle" fill="#222831">para su rol?</text>
+<polyline points="585,374.0 740,374.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,374.0 729.0,379.0 729.0,369.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="367.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="740.0" y="354.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="379.0" font-size="13" text-anchor="middle" fill="#222831">404: proyecto no encontrado</text>
+<polyline points="430,420 430,454" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,454 425.0,443.0 435.0,443.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="438" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<polygon points="430,454 585.0,487.0 430,520 275.0,487.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="492.0" font-size="13" text-anchor="middle" fill="#222831">¿Puede subir?</text>
+<polyline points="585,487.0 740,487.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,487.0 729.0,492.0 729.0,482.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="480.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="740.0" y="467.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="492.0" font-size="13" text-anchor="middle" fill="#222831">403: ya no participa en el proyecto</text>
+<polyline points="430,520 430,554" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,554 425.0,543.0 435.0,543.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="538" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<polygon points="430,554 585.0,587.0 430,620 275.0,587.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="592.0" font-size="13" text-anchor="middle" fill="#222831">¿Proyecto archivado?</text>
+<polyline points="585,587.0 740,587.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,587.0 729.0,592.0 729.0,582.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="580.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<rect x="740.0" y="567.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="592.0" font-size="13" text-anchor="middle" fill="#222831">409: el proyecto está archivado</text>
+<polyline points="430,620 430,654" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,654 425.0,643.0 435.0,643.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="638" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<polygon points="430,654 585.0,687.0 430,720 275.0,687.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="692.0" font-size="13" text-anchor="middle" fill="#222831">¿Proyecto cerrado?</text>
+<polyline points="585,687.0 740,687.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,687.0 729.0,692.0 729.0,682.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="680.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<rect x="740.0" y="667.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="692.0" font-size="13" text-anchor="middle" fill="#222831">409: el proyecto está cerrado</text>
+<polyline points="430,720 430,754" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,754 425.0,743.0 435.0,743.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="738" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<polygon points="430,754 585.0,787.0 430,820 275.0,787.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="792.0" font-size="13" text-anchor="middle" fill="#222831">¿Trae nombre?</text>
+<polyline points="585,787.0 740,787.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,787.0 729.0,792.0 729.0,782.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="780.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="740.0" y="767.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="792.0" font-size="13" text-anchor="middle" fill="#222831">400: el archivo no tiene nombre</text>
+<polyline points="430,820 430,854" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,854 425.0,843.0 435.0,843.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="838" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<polygon points="430,854 585.0,887.0 430,920 275.0,887.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="892.0" font-size="13" text-anchor="middle" fill="#222831">¿Extensión permitida?</text>
+<polyline points="585,887.0 740,887.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,887.0 729.0,892.0 729.0,882.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="880.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="740.0" y="867.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="892.0" font-size="13" text-anchor="middle" fill="#222831">415: solo pdf, docx, xlsx, pptx, jpg</text>
+<polyline points="430,920 430,954" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,954 425.0,943.0 435.0,943.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="938" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<polygon points="430,954 585.0,1000.0 430,1046 275.0,1000.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="996.0" font-size="13" text-anchor="middle" fill="#222831">¿Ya hay 15</text>
+<text x="430" y="1014.0" font-size="13" text-anchor="middle" fill="#222831">archivos activos?</text>
+<polyline points="585,1000.0 740,1000.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,1000.0 729.0,1005.0 729.0,995.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="993.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<rect x="740.0" y="980.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="1005.0" font-size="13" text-anchor="middle" fill="#222831">409: límite de 15 archivos</text>
+<polyline points="430,1046 430,1080" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1080 425.0,1069.0 435.0,1069.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="1064" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="245.0" y="1080" width="370" height="40" rx="4" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="1105" font-size="13" text-anchor="middle" fill="#222831">Guardar el archivo en disco</text>
+<polyline points="430,1120 430,1154" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1154 425.0,1143.0 435.0,1143.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1154 585.0,1187.0 430,1220 275.0,1187.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="1192.0" font-size="13" text-anchor="middle" fill="#222831">¿Supera 10 MB?</text>
+<polyline points="585,1187.0 740,1187.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,1187.0 729.0,1192.0 729.0,1182.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="1180.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<rect x="740.0" y="1167.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="1192.0" font-size="13" text-anchor="middle" fill="#222831">413: máximo 10 MB</text>
+<polyline points="430,1220 430,1254" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1254 425.0,1243.0 435.0,1243.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="1238" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<polygon points="430,1254 585.0,1287.0 430,1320 275.0,1287.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="1292.0" font-size="13" text-anchor="middle" fill="#222831">¿Está vacío?</text>
+<polyline points="585,1287.0 740,1287.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,1287.0 729.0,1292.0 729.0,1282.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="1280.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<rect x="740.0" y="1267.0" width="360" height="40" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="1292.0" font-size="13" text-anchor="middle" fill="#222831">400: el archivo está vacío</text>
+<polyline points="430,1320 430,1354" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1354 425.0,1343.0 435.0,1343.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="1338" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="245.0" y="1354" width="370" height="40" rx="4" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="1379" font-size="13" text-anchor="middle" fill="#222831">Registrar documento y auditoría</text>
+<polyline points="430,1394 430,1428" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1428 425.0,1417.0 435.0,1417.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1428 585.0,1461.0 430,1494 275.0,1461.0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="1466.0" font-size="13" text-anchor="middle" fill="#222831">¿Se guardó en la BD?</text>
+<polyline points="585,1461.0 740,1461.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="740,1461.0 729.0,1466.0 729.0,1456.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="595" y="1454.0" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">No</text>
+<rect x="740.0" y="1432.0" width="360" height="58" rx="4" fill="#fbe0e0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="1457.0" font-size="13" text-anchor="middle" fill="#222831">Borrar el archivo del disco</text>
+<text x="920" y="1475.0" font-size="13" text-anchor="middle" fill="#222831">500: error del servidor</text>
+<polyline points="430,1494 430,1528" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1528 425.0,1517.0 435.0,1517.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="1512" font-size="12.5" text-anchor="start" fill="#222831" font-weight="bold">Sí</text>
+<rect x="245.0" y="1528" width="370" height="58" rx="4" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="1553" font-size="13" text-anchor="middle" fill="#222831">Responder 201 y publicar el evento</text>
+<text x="430" y="1571" font-size="13" text-anchor="middle" fill="#222831">(el aviso se envía en segundo plano)</text>
+<polyline points="430,1586 430,1620" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="430,1620 425.0,1609.0 435.0,1609.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="300.0" y="1620" width="260" height="40" rx="22" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="430" y="1645" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">Fin: documento guardado</text>
+<polyline points="1100,261.0 1170,261.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,374.0 1170,374.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,487.0 1170,487.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,587.0 1170,587.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,687.0 1170,687.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,787.0 1170,787.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,887.0 1170,887.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,1000.0 1170,1000.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,1187.0 1170,1187.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,1287.0 1170,1287.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1100,1461.0 1170,1461.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1170,261.0 1170,1714 920,1714 920,1736" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="920,1736 915.0,1725.0 925.0,1725.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="775.0" y="1736" width="290" height="40" rx="20" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="920" y="1761" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">Fin: se muestra el error</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyMjA1NGNiYS1iY2FmLTQ3NTAtYTgwZS01ZWM4ZTAxYzRjNzEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMM8JUoQQd/8I2cYiftWKD8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplODgzYTE4Ny0wM2JkLTQ4NjQtYTA5MS1lYzQ2MzllZWE1MThscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoOscrnSYhVaN+0dcXMvZSDQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg7IbsBQ+WaDuZibK/jOgB2OMjO3/l2uChWzXR7VwcMFGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLDj7QdYWz9rD2HJyO9QB/IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIODRK1/lVcDfQjQIwKIP++cXtmyChWCwef8QCfFLZ13ZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GT7fZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjIyMDU0Y2JhLWJjYWYtNDc1MC1hODBlLTVlYzhlMDFjNGM3MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQwZDg3NzVjLTAwODAtNDNjNy1iNDI5LTMxMjViZGFmMzlhY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDshuwFD5ZoO5mJsr+M6AHY4yM7f+Xa4KFbNdHtXBwwUaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggYyA2AYTcn0yxXws5bPWVoV/ADY5PXcoZ7Wi0D49x2gqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggnleJyJpsrj/aCw+Mh3O0WgNsoJ0NKGFfdHwMbOCObGR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMmc/0nIXbLmJ8Q/N5JK2j+dFg7aC/eMWVaVQ6DJzUym6LFsMKUqc6dtAFmmwSCEiyj2nR1eibm2LhihVHmE0A8=</c2pa:manifest></metadata></svg>

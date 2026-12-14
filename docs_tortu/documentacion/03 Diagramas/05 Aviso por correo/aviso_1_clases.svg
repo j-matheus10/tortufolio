@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="900" viewBox="0 0 1520 900" font-family="Liberation Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1520" height="900" fill="#fff"/>
+<text x="760.0" y="34" font-size="21" text-anchor="middle" fill="#222831" font-weight="bold">TortuFolio — Diagrama de clases: aviso por correo</text>
+<text x="760.0" y="56" font-size="13" text-anchor="middle" fill="#555">Patrón Observer aplicado a documentos y estado de la documentación</text>
+<rect x="40" y="90" width="320" height="34" rx="0" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="200.0" y="112" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">Evento</text>
+<rect x="40" y="124" width="320" height="164" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="50" y="144" font-size="12.5" text-anchor="start" fill="#222831">- tipo: TipoEvento</text>
+<text x="50" y="163" font-size="12.5" text-anchor="start" fill="#222831">- project_id: UUID</text>
+<text x="50" y="182" font-size="12.5" text-anchor="start" fill="#222831">- project_nombre: String</text>
+<text x="50" y="201" font-size="12.5" text-anchor="start" fill="#222831">- actor_id: UUID</text>
+<text x="50" y="220" font-size="12.5" text-anchor="start" fill="#222831">- actor_nombre: String</text>
+<text x="50" y="239" font-size="12.5" text-anchor="start" fill="#222831">- documento: String [0..1]</text>
+<text x="50" y="258" font-size="12.5" text-anchor="start" fill="#222831">- version: Integer [0..1]</text>
+<text x="50" y="277" font-size="12.5" text-anchor="start" fill="#222831">- estado: String [0..1]</text>
+<rect x="40" y="288" width="320" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="50" y="308" font-size="12.5" text-anchor="start" fill="#222831">+ de(tipo, project, actor): Evento</text>
+<rect x="40" y="520" width="320" height="50" rx="0" fill="#fdf1d0" stroke="#3f4550" stroke-width="1.3"/>
+<text x="200.0" y="538" font-size="12" text-anchor="middle" fill="#222831" font-style="italic">«enumeration»</text>
+<text x="200.0" y="560" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">TipoEvento</text>
+<rect x="40" y="570" width="320" height="69" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="50" y="590" font-size="12.5" text-anchor="start" fill="#222831">DOCUMENTO_NUEVO</text>
+<text x="50" y="609" font-size="12.5" text-anchor="start" fill="#222831">DOCUMENTO_VERSION</text>
+<text x="50" y="628" font-size="12.5" text-anchor="start" fill="#222831">ESTADO_DOCUMENTACION</text>
+<rect x="520" y="90" width="320" height="34" rx="0" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="680.0" y="112" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">BusDeEventos</text>
+<rect x="520" y="124" width="320" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="530" y="144" font-size="12.5" text-anchor="start" fill="#222831">- observadores: dict</text>
+<rect x="520" y="155" width="320" height="50" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="530" y="175" font-size="12.5" text-anchor="start" fill="#222831">+ suscribir(tipo, observador)</text>
+<text x="530" y="194" font-size="12.5" text-anchor="start" fill="#222831">+ publicar(evento)</text>
+<rect x="1080" y="90" width="320" height="50" rx="0" fill="#ebe4f5" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1240.0" y="108" font-size="12" text-anchor="middle" fill="#222831" font-style="italic">«abstract»</text>
+<text x="1240.0" y="130" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold" font-style="italic">Observador</text>
+<rect x="1080" y="140" width="320" height="12" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1080" y="152" width="320" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1090" y="172" font-size="12.5" text-anchor="start" fill="#222831">+ actualizar(evento)</text>
+<rect x="1080" y="340" width="320" height="34" rx="0" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1240.0" y="362" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">AvisoPorCorreo</text>
+<rect x="1080" y="374" width="320" height="12" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1080" y="386" width="320" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1090" y="406" font-size="12.5" text-anchor="start" fill="#222831">+ actualizar(evento)</text>
+<rect x="1080" y="640" width="320" height="50" rx="0" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1240.0" y="658" font-size="12" text-anchor="middle" fill="#222831" font-style="italic">«utility»</text>
+<text x="1240.0" y="680" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">Correo</text>
+<rect x="1080" y="690" width="320" height="12" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1080" y="702" width="320" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1090" y="722" font-size="12.5" text-anchor="start" fill="#222831">+ enviar(destinatario, asunto, cuerpo)</text>
+<rect x="520" y="520" width="320" height="34" rx="0" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="680.0" y="542" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">ProjectMember</text>
+<rect x="520" y="554" width="320" height="69" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="530" y="574" font-size="12.5" text-anchor="start" fill="#222831">- user_id: UUID</text>
+<text x="530" y="593" font-size="12.5" text-anchor="start" fill="#222831">- project_id: UUID</text>
+<text x="530" y="612" font-size="12.5" text-anchor="start" fill="#222831">- retirado_en: DateTime [0..1]</text>
+<rect x="520" y="720" width="320" height="34" rx="0" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="680.0" y="742" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">User</text>
+<rect x="520" y="754" width="320" height="69" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="530" y="774" font-size="12.5" text-anchor="start" fill="#222831">- full_name: String</text>
+<text x="530" y="793" font-size="12.5" text-anchor="start" fill="#222831">- email: String</text>
+<text x="530" y="812" font-size="12.5" text-anchor="start" fill="#222831">- is_active: Boolean</text>
+<polyline points="840,135 1080,135" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1069.0,141.0 1080,135 1069.0,129.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="840,135 850.0,141.0 860.0,135.0 850.0,129.0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="874" y="127" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="1056" y="127" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">0..*</text>
+<polyline points="520,135 360,135" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="371.0,129.0 360,135 371.0,141.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="440" y="127" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">«recibe»</text>
+<polyline points="200,319 200,520" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="194.0,509.0 200,520 206.0,509.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="230" y="500" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="230" y="339" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<polyline points="1240,340 1240,183" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1240,183 1249.0,198.0 1231.0,198.0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1240,417 1240,640" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="1234.0,629.0 1240,640 1246.0,629.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1270" y="540" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">«usa»</text>
+<polyline points="1080,385 940,385 940,570 840,570" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="851.0,564.0 840,570 851.0,576.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="975" y="480" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">«consulta»</text>
+<polyline points="680,623 680,720" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="674.0,709.0 680,720 686.0,709.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="698" y="643" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">*</text>
+<text x="698" y="710" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<rect x="520" y="300" width="270" height="142" rx="0" fill="#fff" stroke="#bbb" stroke-width="1.3"/>
+<text x="532" y="322" font-size="13" text-anchor="start" fill="#222831" font-weight="bold">Relaciones</text>
+<polyline points="534,346 628,346" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="628,346 613.0,355.0 613.0,337.0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="642" y="350" font-size="12.5" text-anchor="start" fill="#222831">Herencia</text>
+<polyline points="534,372 628,372" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="617.0,378.0 628,372 617.0,366.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="642" y="376" font-size="12.5" text-anchor="start" fill="#222831">Asociación dirigida</text>
+<polyline points="534,398 628,398" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="617.0,404.0 628,398 617.0,392.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="534,398 544.0,404.0 554.0,398.0 544.0,392.0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="642" y="402" font-size="12.5" text-anchor="start" fill="#222831">Agregación</text>
+<polyline points="534,424 628,424" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="617.0,430.0 628,424 617.0,418.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="642" y="428" font-size="12.5" text-anchor="start" fill="#222831">Dependencia</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ZWJjZGFiMy1hNzhjLTQzNjMtYWRhMy01NWI1Y2IzNTBkZGYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB7IAKNfj027umrekpQTPWYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkMWQ5NGJjYi1iZGMyLTRlYjEtYWZiYi1jNTIyYmMyNzA4YThscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowS3lWLjDfj03DsjUyPX3SAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzqe0ZFjZ1Nez9/3zdPmd4vocxcLVj4+gjljeq0U03SKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLG0gHEeU9qTtTHCQMJqj44AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIENOmH6J0YNHSj6K3I4svG3j6K869XN2PsqUSbtFf1d2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSnGZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjllYmNkYWIzLWE3OGMtNDM2My1hZGEzLTU1YjVjYjM1MGRkZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRiMTY0MGRmLTk4MTQtNGJmNS1hZTZiLTQwZTJmNTQ3M2NiZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDOp7RkWNnU17P3/fN0+Z3i+hzFwtWPj6COWN6rRTTdIqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg0ZAnFA/9hgjYAxBLwr/LshTmmwSOzQP7Zbm/Q+6zgkiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggbNLIl/YpEPNWGd6epS1a2RgfXRowttea10IyXSAKiSR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIOhk5f6S01AooiSX7ACfoiSI12an5Hq+hRQKLQCoMt838+FLUXv9E8yw1BK1W9W3g8yrh9Suw64cH7Sj0TkXk8=</c2pa:manifest></metadata></svg>

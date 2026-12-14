@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1870" height="1485" viewBox="0 0 1870 1485" font-family="Liberation Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1870" height="1485" fill="#fff"/>
+<text x="935.0" y="34" font-size="21" text-anchor="middle" fill="#222831" font-weight="bold">TortuFolio — Diagrama de secuencia: subida de un documento</text>
+<text x="935.0" y="56" font-size="13" text-anchor="middle" fill="#555">Patrones que participan: Chain of Responsibility (validaciones) y Observer (aviso)</text>
+<polyline points="140,132 140,1460" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="35" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="140" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Usuario</text>
+<text x="140" y="121" font-size="12" text-anchor="middle" fill="#555">: Investigador / DIT / TI</text>
+<polyline points="405,132 405,1460" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="300" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="405" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Interfaz</text>
+<text x="405" y="121" font-size="12" text-anchor="middle" fill="#555">: React</text>
+<polyline points="670,132 670,1460" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="565" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="670" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">API</text>
+<text x="670" y="121" font-size="12" text-anchor="middle" fill="#555">: FastAPI</text>
+<polyline points="935,132 935,1460" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="830" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="935" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Cadena de validación</text>
+<text x="935" y="121" font-size="12" text-anchor="middle" fill="#555">: Chain of Responsibility</text>
+<polyline points="1200,132 1200,1460" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1095" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1200" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Almacenamiento</text>
+<text x="1200" y="121" font-size="12" text-anchor="middle" fill="#555">: disco</text>
+<polyline points="1465,132 1465,1460" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1360" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1465" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Base de datos</text>
+<text x="1465" y="121" font-size="12" text-anchor="middle" fill="#555">: PostgreSQL</text>
+<polyline points="1730,132 1730,1460" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1625" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1730" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Bus de eventos</text>
+<text x="1730" y="121" font-size="12" text-anchor="middle" fill="#555">: Observer</text>
+<rect x="1459" y="253" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="664" y="209" width="12" height="174" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1459" y="557" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="929" y="467" width="12" height="220" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="664" y="435" width="12" height="296" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="929" y="783" width="12" height="32" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1194" y="859" width="12" height="86" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="664" y="783" width="12" height="206" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1194" y="1041" width="12" height="32" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1459" y="1117" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="664" y="1041" width="12" height="228" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1724" y="1249" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="399" y="165" width="12" height="1170" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="134" y="157" width="12" height="1278" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="146,165 399,165" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="399,165 388.0,170.0 388.0,160.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="272.5" y="158" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">elige un archivo</text>
+<polyline points="411,209 664,209" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="664,209 653.0,214.0 653.0,204.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="537.5" y="202" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">subir documento (archivo, token)</text>
+<polyline points="676,253 1459,253" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1459,253 1448.0,258.0 1448.0,248.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1067.5" y="246" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">validar sesión y buscar proyecto visible</text>
+<polyline points="1459,297 676,297" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="687.0,291.0 676,297 687.0,303.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1067.5" y="290" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">usuario y proyecto, o ninguno</text>
+<polygon points="30,321 82,321 82,337 72,347 30,347" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="52" y="339" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">alt</text>
+<text x="160" y="339" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[sesión inválida o proyecto no visible]</text>
+<polyline points="664,383 411,383" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="422.0,377.0 411,383 422.0,389.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="537.5" y="376" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">401 o 404</text>
+<polyline points="30,407 1840,407" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="8,6"/>
+<text x="160" y="425" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[proyecto visible]</text>
+<polyline points="676,467 929,467" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="929,467 918.0,472.0 918.0,462.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="802.5" y="460" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">validar solicitud de subida</text>
+<polyline points="941,497 981,497 981,521 941,521" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="941,521 952.0,516.0 952.0,526.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="991" y="513" font-size="12.5" text-anchor="start" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">permiso, estado, nombre, extensión</text>
+<polyline points="941,557 1459,557" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1459,557 1448.0,562.0 1448.0,552.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1200.0" y="550" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">bloquear proyecto y contar archivos</text>
+<polyline points="1459,601 941,601" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="952.0,595.0 941,601 952.0,607.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1200.0" y="594" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">archivos activos</text>
+<polygon points="52,625 104,625 104,641 94,651 52,651" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="74" y="643" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">alt</text>
+<text x="160" y="643" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[una regla falla]</text>
+<polyline points="929,687 676,687" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="687.0,681.0 676,687 687.0,693.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="802.5" y="680" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">error de la primera regla que falla</text>
+<polyline points="664,731 411,731" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="422.0,725.0 411,731 422.0,737.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="537.5" y="724" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">403, 409, 400 o 415</text>
+<polyline points="52,755 1818,755" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="8,6"/>
+<text x="160" y="773" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[todas las reglas pasan]</text>
+<polyline points="929,815 676,815" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="687.0,809.0 676,815 687.0,821.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="802.5" y="808" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">solicitud válida</text>
+<polyline points="676,859 1194,859" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1194,859 1183.0,864.0 1183.0,854.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="935.0" y="852" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">guardar archivo</text>
+<polygon points="74,883 126,883 126,899 116,909 74,909" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="96" y="901" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">alt</text>
+<text x="160" y="901" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[supera 10 MB o está vacío]</text>
+<polyline points="1194,945 676,945" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="687.0,939.0 676,945 687.0,951.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="935.0" y="938" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">error de tamaño</text>
+<polyline points="664,989 411,989" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="422.0,983.0 411,989 422.0,995.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="537.5" y="982" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">413 o 400</text>
+<polyline points="74,1013 1796,1013" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="8,6"/>
+<text x="160" y="1031" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[tamaño correcto]</text>
+<polyline points="1194,1073 676,1073" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="687.0,1067.0 676,1073 687.0,1079.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="935.0" y="1066" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">ruta y tamaño</text>
+<polyline points="676,1117 1459,1117" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1459,1117 1448.0,1122.0 1448.0,1112.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1067.5" y="1110" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">registrar documento y auditoría</text>
+<polyline points="1459,1161 676,1161" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="687.0,1155.0 676,1161 687.0,1167.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1067.5" y="1154" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">guardado</text>
+<polyline points="664,1205 411,1205" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="422.0,1199.0 411,1205 422.0,1211.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="537.5" y="1198" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">201: documento creado</text>
+<polyline points="676,1249 1724,1249" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1713.0,1255.0 1724,1249 1713.0,1243.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1200.0" y="1242" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">publicar «documento nuevo»</text>
+<rect x="74" y="883" width="1722" height="388" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="52" y="625" width="1766" height="660" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="30" y="321" width="1810" height="978" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<polyline points="399,1335 146,1335" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="157.0,1329.0 146,1335 157.0,1341.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="272.5" y="1328" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">muestra la lista actualizada o el error</text>
+<rect x="690" y="1357" width="480" height="54" rx="0" fill="#fffbe0" stroke="#b7a94e" stroke-width="1.3"/>
+<text x="702" y="1379" font-size="12.5" text-anchor="start" fill="#222831">Si la base de datos falla al registrar, la API borra el archivo del disco.</text>
+<text x="702" y="1398" font-size="12.5" text-anchor="start" fill="#222831">El aviso se publica después de responder, en segundo plano.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NjBiNGJlMy1iMDI2LTQ3MTYtYTg0ZS1mODJjY2U2YmZjYzUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaA8r+kXINbNm3Nne+SSh28kAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiYWNkOTczOC05MTNlLTQxMTYtOGI0MS02ZmRkYzgxMzM5ZmFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoQx7etkeVTq2lHKJho6HZ8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggoAxGPBJaF+iO1tWxapNKG3WHAlBvSN7jZkshZWRgnxakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIX9MM1wuFf6aajcDSE9tzQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFDdVrgV5m86kp5bTWAn3DlZDe2dbW6/B1Bn1sA+t6CDZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTv0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY2MGI0YmUzLWIwMjYtNDcxNi1hODRlLWY4MmNjZTZiZmNjNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFhNzcwMzM2LTljNWUtNDVhYy1iZDkzLTAxODQ1YTgxMGUxNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCgDEY8EloX6I7W1bFqk0obdYcCUG9I3uNmSyFlZGCfFqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggxpw3ixobCjOBQCSN7FoP8X/wB3mamF/qREVWQ9O/4JKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggHlE6wvEetP3GIjPinylEMBMdwAMf4mG4eHsiGd3ec710Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDX9jQ5wETNF4FBpB3qsOUkxKHl4hR33V14t/yeogH3lqoujPzcL2UK7ESuko2vh4/T5ATVi8YVENvZDG6HBSRA=</c2pa:manifest></metadata></svg>

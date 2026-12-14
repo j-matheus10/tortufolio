@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1010" viewBox="0 0 1660 1010" font-family="Liberation Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1660" height="1010" fill="#fff"/>
+<text x="830.0" y="34" font-size="21" text-anchor="middle" fill="#222831" font-weight="bold">TortuFolio — Diagrama de clases: descarga masiva (ZIP)</text>
+<text x="830.0" y="56" font-size="13" text-anchor="middle" fill="#555">Entidades y políticas de acceso por rol (patrón Strategy, RS-18)</text>
+<rect x="40" y="90" width="280" height="34" rx="0" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="180.0" y="112" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">User</text>
+<rect x="40" y="124" width="280" height="50" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="50" y="144" font-size="12.5" text-anchor="start" fill="#222831">- id: UUID</text>
+<text x="50" y="163" font-size="12.5" text-anchor="start" fill="#222831">- rol: RolUsuario</text>
+<rect x="520" y="90" width="300" height="34" rx="0" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="670.0" y="112" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">Project</text>
+<rect x="520" y="124" width="300" height="69" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="530" y="144" font-size="12.5" text-anchor="start" fill="#222831">- id: UUID</text>
+<text x="530" y="163" font-size="12.5" text-anchor="start" fill="#222831">- name: String</text>
+<text x="530" y="182" font-size="12.5" text-anchor="start" fill="#222831">- archivado_en: DateTime [0..1]</text>
+<rect x="520" y="193" width="300" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="530" y="213" font-size="12.5" text-anchor="start" fill="#222831">+ descargarTodo(): ZIP</text>
+<rect x="980" y="90" width="300" height="34" rx="0" fill="#dce8f6" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1130.0" y="112" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">Document</text>
+<rect x="980" y="124" width="300" height="88" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="990" y="144" font-size="12.5" text-anchor="start" fill="#222831">- filename: String</text>
+<text x="990" y="163" font-size="12.5" text-anchor="start" fill="#222831">- file_path: String</text>
+<text x="990" y="182" font-size="12.5" text-anchor="start" fill="#222831">- version: Integer</text>
+<text x="990" y="201" font-size="12.5" text-anchor="start" fill="#222831">- version_group_id: UUID</text>
+<rect x="980" y="212" width="300" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="990" y="232" font-size="12.5" text-anchor="start" fill="#222831">+ descargar(): Archivo</text>
+<rect x="1360" y="90" width="270" height="50" rx="0" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1495.0" y="108" font-size="12" text-anchor="middle" fill="#222831" font-style="italic">«utility»</text>
+<text x="1495.0" y="130" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">Storage</text>
+<rect x="1360" y="140" width="270" height="12" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1360" y="152" width="270" height="50" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1370" y="172" font-size="12.5" text-anchor="start" fill="#222831">+ ruta_absoluta(ruta): Path</text>
+<text x="1370" y="191" font-size="12.5" text-anchor="start" fill="#222831">+ limpiar_nombre(t): String</text>
+<rect x="520" y="440" width="360" height="50" rx="0" fill="#ebe4f5" stroke="#3f4550" stroke-width="1.3"/>
+<text x="700.0" y="458" font-size="12" text-anchor="middle" fill="#222831" font-style="italic">«abstract»</text>
+<text x="700.0" y="480" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold" font-style="italic">PoliticaAcceso</text>
+<rect x="520" y="490" width="360" height="12" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="520" y="502" width="360" height="88" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="530" y="522" font-size="12.5" text-anchor="start" fill="#222831">+ filtrar_proyectos(consulta, usuario)</text>
+<text x="530" y="541" font-size="12.5" text-anchor="start" fill="#222831">+ ve_archivados(): Boolean</text>
+<text x="530" y="560" font-size="12.5" text-anchor="start" fill="#222831">+ ve_miembros_retirados(): Boolean</text>
+<text x="530" y="579" font-size="12.5" text-anchor="start" fill="#222831">+ puede_subir(db, proyecto, usuario)</text>
+<rect x="220" y="720" width="340" height="50" rx="0" fill="#ebe4f5" stroke="#3f4550" stroke-width="1.3"/>
+<text x="390.0" y="738" font-size="12" text-anchor="middle" fill="#222831" font-style="italic">«abstract»</text>
+<text x="390.0" y="760" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold" font-style="italic">PoliticaGestion</text>
+<rect x="220" y="770" width="340" height="12" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="220" y="782" width="340" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="230" y="802" font-size="12.5" text-anchor="start" fill="#222831">+ ve_archivados() = true</text>
+<rect x="860" y="720" width="340" height="34" rx="0" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1030.0" y="742" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">PoliticaInvestigador</text>
+<rect x="860" y="754" width="340" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="870" y="774" font-size="12.5" text-anchor="start" fill="#222831">- rol = alto</text>
+<rect x="860" y="785" width="340" height="50" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="870" y="805" font-size="12.5" text-anchor="start" fill="#222831">+ filtrar_proyectos(): solo suyos</text>
+<text x="870" y="824" font-size="12.5" text-anchor="start" fill="#222831">+ ve_archivados() = false</text>
+<rect x="60" y="880" width="280" height="34" rx="0" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="200.0" y="902" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">PoliticaTI</text>
+<rect x="60" y="914" width="280" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="70" y="934" font-size="12.5" text-anchor="start" fill="#222831">- rol = bajo</text>
+<rect x="460" y="880" width="280" height="34" rx="0" fill="#dff0df" stroke="#3f4550" stroke-width="1.3"/>
+<text x="600.0" y="902" font-size="15" text-anchor="middle" fill="#222831" font-weight="bold">PoliticaDIT</text>
+<rect x="460" y="914" width="280" height="31" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="470" y="934" font-size="12.5" text-anchor="start" fill="#222831">- rol = medio</text>
+<polyline points="820,150 980,150" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="969.0,156.0 980,150 969.0,144.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="838" y="142" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="956" y="142" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">0..*</text>
+<polyline points="520,150 320,150" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="331.0,144.0 320,150 331.0,156.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="498" y="142" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">0..*</text>
+<text x="342" y="142" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">1</text>
+<text x="420" y="168" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">owner</text>
+<polyline points="1280,150 1360,150" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="1349.0,156.0 1360,150 1349.0,144.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1320" y="140" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">«usa»</text>
+<polyline points="670,224 670,440" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="664.0,429.0 670,440 676.0,429.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="722" y="360" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">«se filtra con»</text>
+<polyline points="180,174 180,500 520,500" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="509.0,506.0 520,500 509.0,494.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="350" y="492" font-size="12" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">«política según su rol»</text>
+<polyline points="390,720 390,670 700,670" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1030,720 1030,670 700,670" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="700,670 700,590" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="700,590 709.0,605.0 691.0,605.0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="200,880 200,845 390,845" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="600,880 600,845 390,845" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="390,845 390,813" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="390,813 399.0,828.0 381.0,828.0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1340" y="440" width="270" height="116" rx="0" fill="#fff" stroke="#bbb" stroke-width="1.3"/>
+<text x="1352" y="462" font-size="13" text-anchor="start" fill="#222831" font-weight="bold">Relaciones</text>
+<polyline points="1354,486 1448,486" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1448,486 1433.0,495.0 1433.0,477.0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1462" y="490" font-size="12.5" text-anchor="start" fill="#222831">Herencia</text>
+<polyline points="1354,512 1448,512" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1437.0,518.0 1448,512 1437.0,506.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1462" y="516" font-size="12.5" text-anchor="start" fill="#222831">Asociación dirigida</text>
+<polyline points="1354,538 1448,538" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="1437.0,544.0 1448,538 1437.0,532.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1462" y="542" font-size="12.5" text-anchor="start" fill="#222831">Dependencia</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowYWQ1ODI2Zi1lNzA0LTQyZjQtOTJhNi1mMGVkOThmYmFiNzQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaO/2VIriYVB22wqI7ZBqHpwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ODA1MmQ3YS0zMDc5LTRjN2QtOWJjOC03MTU1Y2FjYzk0Y2RscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoowcJGXsdGSs2RTZzHeJdMwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggxC/IRcHDPo679oICdW2nbv2M04r6Goquut3T42eeNhukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaN+tO4llzDKWQcr7nwckoEYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINgur56sl5A2DemenS3RTyzb6nxSDD1/XOvf/kPBUZUGZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSpMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjBhZDU4MjZmLWU3MDQtNDJmNC05MmE2LWYwZWQ5OGZiYWI3NC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYzYjJmMGNjLTgwYzEtNGUwZS1hZjIwLThhMjZkYTY2NmM3MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDEL8hFwcM+jrv2ggJ1badu/YzTivoaiq663dPjZ542G6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/oZRb46EXB5ixj6+wfkV5BeTXuoUbi/ukCmFGWNgoQKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggC/KQ1MPjDgD59p1h0VTBxRT4QdC91RWBr3Tuxmv1tHd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGHUl21we22rCQ1typ2BlwJOAtv3eaGoiIik3aYgLUkPgLzWYRkDo7p+clp8HGZ5tV5+GfEkjxdXg2Jj+2wELDM=</c2pa:manifest></metadata></svg>

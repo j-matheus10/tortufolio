@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1705" height="1999" viewBox="0 0 1705 1999" font-family="Liberation Sans, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1705" height="1999" fill="#fff"/>
+<text x="852.5" y="34" font-size="21" text-anchor="middle" fill="#222831" font-weight="bold">TortuFolio — Diagrama de secuencia: envío de una newsletter</text>
+<text x="852.5" y="56" font-size="13" text-anchor="middle" fill="#555">Los 5 pasos (RS-08) y el envío en segundo plano</text>
+<polyline points="140,132 140,1974" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="35" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="140" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Usuario</text>
+<text x="140" y="121" font-size="12" text-anchor="middle" fill="#555">: DIT / TI</text>
+<polyline points="425,132 425,1974" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="320" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="425" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Interfaz</text>
+<text x="425" y="121" font-size="12" text-anchor="middle" fill="#555">: React</text>
+<polyline points="710,132 710,1974" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="605" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="710" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">API</text>
+<text x="710" y="121" font-size="12" text-anchor="middle" fill="#555">: FastAPI</text>
+<polyline points="995,132 995,1974" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="890" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="995" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Base de datos</text>
+<text x="995" y="121" font-size="12" text-anchor="middle" fill="#555">: PostgreSQL</text>
+<polyline points="1280,132 1280,1974" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1175" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1280" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Despachador</text>
+<text x="1280" y="121" font-size="12" text-anchor="middle" fill="#555">: tarea en segundo plano</text>
+<polyline points="1565,132 1565,1974" fill="none" stroke="#9aa0a8" stroke-width="1.3" stroke-dasharray="6,5"/>
+<rect x="1460" y="80" width="210" height="52" rx="0" fill="#eef1f8" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1565" y="102" font-size="14" text-anchor="middle" fill="#222831" font-weight="bold">Servidor SMTP</text>
+<text x="1565" y="121" font-size="12" text-anchor="middle" fill="#555">: Mailpit</text>
+<rect x="989" y="295" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="704" y="251" width="12" height="132" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="989" y="573" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="704" y="529" width="12" height="132" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="989" y="793" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="704" y="749" width="12" height="174" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="989" y="1007" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="704" y="975" width="12" height="164" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1559" y="1225" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="989" y="1313" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="1274" y="1095" width="12" height="290" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="989" y="1515" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="704" y="1471" width="12" height="132" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="419" y="165" width="12" height="1496" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="704" y="1791" width="12" height="44" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="134" y="157" width="12" height="1792" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<rect x="419" y="1747" width="12" height="202" rx="0" fill="#fff" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="146,165 419,165" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="419,165 408.0,170.0 408.0,160.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="282.5" y="158" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">1. elige «nuevo» o un envío anterior</text>
+<polygon points="335,189 387,189 387,205 377,215 335,215" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="357" y="207" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">opt</text>
+<text x="445" y="207" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[copiar un envío anterior]</text>
+<polyline points="431,251 704,251" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="704,251 693.0,256.0 693.0,246.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="244" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">consultar envío</text>
+<polyline points="716,295 989,295" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="989,295 978.0,300.0 978.0,290.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="288" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">buscar envío</text>
+<polyline points="989,339 716,339" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="727.0,333.0 716,339 727.0,345.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="332" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">asunto y cuerpo</text>
+<polyline points="704,383 431,383" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="442.0,377.0 431,383 442.0,389.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="376" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">200: datos a copiar</text>
+<rect x="335" y="189" width="770" height="216" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<polyline points="146,441 419,441" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="419,441 408.0,446.0 408.0,436.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="282.5" y="434" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">2 y 3. escribe asunto y cuerpo</text>
+<polyline points="146,485 419,485" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="419,485 408.0,490.0 408.0,480.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="282.5" y="478" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">4. incluye o excluye a la DIT</text>
+<polyline points="431,529 704,529" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="704,529 693.0,534.0 693.0,524.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="522" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">consultar destinatarios</text>
+<polyline points="716,573 989,573" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="989,573 978.0,578.0 978.0,568.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="566" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">buscar usuarios activos</text>
+<polyline points="989,617 716,617" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="727.0,611.0 716,617 727.0,623.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="610" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">lista</text>
+<polyline points="704,661 431,661" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="442.0,655.0 431,661 442.0,667.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="654" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">200: destinatarios</text>
+<polyline points="146,705 419,705" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="419,705 408.0,710.0 408.0,700.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="282.5" y="698" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">5. enviar y confirmar</text>
+<polyline points="431,749 704,749" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="704,749 693.0,754.0 693.0,744.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="742" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">crear envío</text>
+<polyline points="716,793 989,793" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="989,793 978.0,798.0 978.0,788.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="786" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">buscar destinatarios</text>
+<polyline points="989,837 716,837" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="727.0,831.0 716,837 727.0,843.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="830" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">lista</text>
+<polygon points="30,861 82,861 82,877 72,887 30,887" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="52" y="879" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">alt</text>
+<text x="160" y="879" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[no hay destinatarios]</text>
+<polyline points="704,923 431,923" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="442.0,917.0 431,923 442.0,929.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="916" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">409: no hay destinatarios</text>
+<polyline points="30,947 1675,947" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="8,6"/>
+<text x="160" y="965" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[hay destinatarios]</text>
+<polyline points="716,1007 989,1007" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="989,1007 978.0,1012.0 978.0,1002.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="1000" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">guardar envío y destinatarios «pendiente»</text>
+<polyline points="989,1051 716,1051" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="727.0,1045.0 716,1051 727.0,1057.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="1044" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">guardado</text>
+<polyline points="716,1095 1274,1095" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polyline points="1263.0,1101.0 1274,1095 1263.0,1089.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="995.0" y="1088" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">programar despacho</text>
+<polyline points="704,1139 431,1139" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="442.0,1133.0 431,1139 442.0,1145.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="1132" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">202: envío iniciado</text>
+<polygon points="905,1163 957,1163 957,1179 947,1189 905,1189" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="927" y="1181" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">loop</text>
+<text x="1015" y="1181" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[por cada destinatario no enviado]</text>
+<polyline points="1286,1225 1559,1225" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1559,1225 1548.0,1230.0 1548.0,1220.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1422.5" y="1218" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">enviar correo</text>
+<polyline points="1559,1269 1286,1269" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="1297.0,1263.0 1286,1269 1297.0,1275.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1422.5" y="1262" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">aceptado o error</text>
+<polyline points="1274,1313 1001,1313" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="1001,1313 1012.0,1308.0 1012.0,1318.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1137.5" y="1306" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">marcar «enviado» o «fallido»</text>
+<polyline points="1001,1357 1274,1357" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="1263.0,1363.0 1274,1357 1263.0,1351.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="1137.5" y="1350" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">guardado</text>
+<rect x="905" y="1163" width="758" height="216" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="30" y="861" width="1645" height="532" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<polygon points="335,1409 387,1409 387,1425 377,1435 335,1435" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="357" y="1427" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">loop</text>
+<text x="445" y="1427" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[mientras el envío esté en curso (cada 3 s)]</text>
+<polyline points="431,1471 704,1471" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="704,1471 693.0,1476.0 693.0,1466.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="1464" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">consultar historial</text>
+<polyline points="716,1515 989,1515" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="989,1515 978.0,1520.0 978.0,1510.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="1508" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">leer estados</text>
+<polyline points="989,1559 716,1559" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="727.0,1553.0 716,1559 727.0,1565.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="852.5" y="1552" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">estados</text>
+<polyline points="704,1603 431,1603" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="442.0,1597.0 431,1603 442.0,1609.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="1596" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">200: resultado</text>
+<rect x="335" y="1409" width="770" height="216" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<polyline points="419,1661 146,1661" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="157.0,1655.0 146,1661 157.0,1667.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="282.5" y="1654" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">muestra enviados, fallidos y pendientes</text>
+<polygon points="335,1685 387,1685 387,1701 377,1711 335,1711" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3"/>
+<text x="357" y="1703" font-size="13" text-anchor="middle" fill="#222831" font-weight="bold">opt</text>
+<text x="445" y="1703" font-size="12.5" text-anchor="start" fill="#222831" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">[quedaron fallidos o pendientes]</text>
+<polyline points="146,1747 419,1747" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="419,1747 408.0,1752.0 408.0,1742.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="282.5" y="1740" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">reintentar</text>
+<polyline points="431,1791 704,1791" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<polygon points="704,1791 693.0,1796.0 693.0,1786.0" fill="#3f4550" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="1784" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">reintentar envío</text>
+<polyline points="704,1835 431,1835" fill="none" stroke="#3f4550" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polyline points="442.0,1829.0 431,1835 442.0,1841.0" fill="none" stroke="#3f4550" stroke-width="1.3"/>
+<text x="567.5" y="1828" font-size="12.5" text-anchor="middle" fill="#222831" stroke="#fff" stroke-width="4" paint-order="stroke">202: se reenvía solo a esos</text>
+<rect x="335" y="1685" width="770" height="172" rx="0" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="730" y="1871" width="470" height="54" rx="0" fill="#fffbe0" stroke="#b7a94e" stroke-width="1.3"/>
+<text x="742" y="1893" font-size="12.5" text-anchor="start" fill="#222831">Solo TI y DIT: otro rol recibe 403.</text>
+<text x="742" y="1912" font-size="12.5" text-anchor="start" fill="#222831">El reintento repite el despacho; 409 si sigue en curso o ya se envió a todos.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkYzhlNTc1ZS0wODJhLTRlMmEtYjQ1MS1lZTg1YWM0NTM4NTkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaExmaMFoQUutn8m93U/VPvQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxYmM3NTQ5OS02OWM0LTQzYzUtYjIxYS03ZjI2MjYzZDNjOWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopULQGK/QW6lYkFqVRAxcWwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg82iEb9cexepeIHBm97x4/FSxGGs9eTQTKd/VI7lwl3OkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHZ1tSXsr6rU9HodeDxPqV0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMDs7FHu7xsPKWTG7l4nwcaXsdjcsNg+BdK7i02k0SMYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUviZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRjOGU1NzVlLTA4MmEtNGUyYS1iNDUxLWVlODVhYzQ1Mzg1OS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZhYjZlM2VlLTNkN2ItNGUyZC1iYjA4LTI1YThlNjE2YTQwN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDzaIRv1x7F6l4gcGb3vHj8VLEYaz15NBMp39UjuXCXc6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbDzJyuyq4Sy3FhxE3E5sphZzrs3g2c2grLpudLjZXoOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOhzJZOmAK2Csm3oW7q5HeYZ+PNyyswjWb+YrYB0TThV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJTPxN98tJ8yFfw1YXScurWDK7yRgSbWWw3wph71HOimoJgegjKK7aiuxRJBgPDRtb76e+WFhjgU2M5IuRO2Nsk=</c2pa:manifest></metadata></svg>
