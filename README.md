@@ -132,6 +132,5 @@ docs_tortu/             documentación del proyecto
 
 - El correo usa Mailpit, un servidor de prueba: los mensajes no llegan a casillas reales. Para enviarlos hay que configurar las variables `SMTP_*`.
 - La API debe ejecutarse en un solo proceso.
-- El rendimiento con usuarios simultáneos, la compatibilidad entre navegadores y el contraste de colores no se han medido.
 
 El detalle está en el documento de diseño.
